@@ -30,7 +30,11 @@ const DEFAULT_FROM = "JVM Portfolio <onboarding@resend.dev>";
 const DEFAULT_TTL_DAYS = 90;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_RE = /^0[67][\s.\-]?([0-9][\s.\-]?){8}$/;
+// Any national or international number: optional "+", digits with the usual
+// separators, 7 to 15 digits in all (E.164 maximum). Same rule as the form's
+// pattern attribute in assets/js/main.js.
+const PHONE_RE = /^\+?\d[\d\s.\-()]{5,22}\d$/;
+const phoneDigits = (s) => s.replace(/\D/g, "").length;
 
 const escapeHtml = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({
@@ -93,7 +97,7 @@ module.exports = async function handler(req, res) {
   if (!EMAIL_RE.test(email)) {
     return res.status(400).json({ error: "Email invalide." });
   }
-  if (!PHONE_RE.test(phone)) {
+  if (!PHONE_RE.test(phone) || phoneDigits(phone) < 7 || phoneDigits(phone) > 15) {
     return res.status(400).json({ error: "Téléphone invalide." });
   }
   if (why.length > 2000) {

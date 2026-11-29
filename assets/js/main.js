@@ -1629,7 +1629,7 @@ const lockEnsureModal = () => {
         </label>
         <label class="lock-field">
           <span class="lock-field__label" data-i18n="lock.field.phone">Téléphone</span>
-          <input type="tel" name="phone" required pattern="0[67][\\s.\\-]?([0-9][\\s.\\-]?){8}" placeholder="06 12 34 56 78" data-i18n-attr="placeholder:lock.field.phone.ph" />
+          <input type="tel" name="phone" required pattern="\\+?\\d[\\d\\s.\\-\\(\\)]{5,22}\\d" placeholder="06 12 34 56 78" data-i18n-attr="placeholder:lock.field.phone.ph" />
         </label>
         <label class="lock-field">
           <span class="lock-field__label" data-i18n="lock.field.message">Demande</span>
