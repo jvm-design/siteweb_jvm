@@ -2,7 +2,9 @@
 /* build-i18n.mjs — génère les pages statiques /en/ et /es/.
 
    Source : les pages françaises (index.html, pages/**) + assets/i18n/<lang>.json.
-   Sortie : <lang>/index.html, <lang>/pages/**, même arborescence que le français.
+   Sortie : <lang>/index.html, <lang>/pages/**, même arborescence que le français,
+            et assets/i18n/fr.json (le français extrait des pages, pour que le
+            sélecteur puisse revenir au français depuis une page /en/ ou /es/).
 
    Le script reproduit ce que fait assets/js/i18n.js dans le navigateur :
      data-i18n       → texte (échappé)
@@ -145,8 +147,66 @@ function build(page, lang, dict) {
   return src.replace(/^(<!DOCTYPE html>\n)/i, `$1<!-- Généré par tools/build-i18n.mjs depuis /${page} — ne pas éditer. -->\n`);
 }
 
+/* ——— fr.json : le français tel que le navigateur le lirait dans les pages ——— */
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0" };
+const decode = (s) =>
+  s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+    if (e[0] === "#") return String.fromCodePoint(e[1].toLowerCase() === "x" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10));
+    if (e in ENTITIES) return ENTITIES[e];
+    warnings.push(`fr.json: entité inconnue ${m}`);
+    return m;
+  });
+
+function extractFrench(page) {
+  const src = readFileSync(join(ROOT, page), "utf8");
+  const out = { _meta: {} };
+  const title = src.match(/<title>([^<]*)<\/title>/);
+  const desc = src.match(/<meta\s+name="description"\s+content="([^"]*)"/);
+  if (title) out._meta.title = decode(title[1]);
+  if (desc) out._meta.description = decode(desc[1]);
+
+  const open = /<([a-zA-Z][a-zA-Z0-9]*)\b([^>]*\sdata-i18n(?:-html|-attr)?="[^"]*"[^>]*)>/g;
+  let m;
+  while ((m = open.exec(src))) {
+    const [, tag, attrs] = m;
+    const textKey = (attrs.match(/\sdata-i18n="([^"]*)"/) || [])[1];
+    const htmlKey = (attrs.match(/\sdata-i18n-html="([^"]*)"/) || [])[1];
+    const attrSpec = (attrs.match(/\sdata-i18n-attr="([^"]*)"/) || [])[1];
+    if (attrSpec) {
+      for (const chunk of attrSpec.split(";")) {
+        const i = chunk.indexOf(":");
+        if (i === -1) continue;
+        const value = attrs.match(new RegExp(`\\s${chunk.slice(0, i).trim()}="([^"]*)"`));
+        if (value) out[chunk.slice(i + 1).trim()] = decode(value[1]);
+      }
+    }
+    const key = htmlKey || textKey;
+    if (!key) continue;
+    const end = closingIndex(src, tag, open.lastIndex);
+    if (end === -1) continue;
+    const inner = src.slice(open.lastIndex, end);
+    if (textKey && /<[a-zA-Z]/.test(inner)) warnings.push(`${page}: data-i18n="${textKey}" contient des balises (utiliser data-i18n-html)`);
+    out[key] = htmlKey ? inner : decode(inner);
+    open.lastIndex = end;
+  }
+  return out;
+}
+
+const french = { common: {}, pages: {} };
+for (const page of pages) french.pages[`/${page}`] = extractFrench(page);
+const frenchJson = JSON.stringify(french, null, 2) + "\n";
+const frenchTarget = join(ROOT, "assets/i18n/fr.json");
+
 let stale = 0;
 let written = 0;
+if (CHECK) {
+  if (!existsSync(frenchTarget) || readFileSync(frenchTarget, "utf8") !== frenchJson) {
+    stale++;
+    console.error("périmé : assets/i18n/fr.json");
+  }
+} else {
+  writeFileSync(frenchTarget, frenchJson);
+}
 for (const lang of Object.keys(LANGS)) {
   const dict = JSON.parse(readFileSync(join(ROOT, `assets/i18n/${lang}.json`), "utf8"));
   for (const page of pages) {
@@ -167,7 +227,7 @@ for (const lang of Object.keys(LANGS)) {
 
 for (const w of warnings) console.warn(`attention — ${w}`);
 if (CHECK) {
-  console.log(stale ? `${stale} page(s) à régénérer : npm run build:i18n` : "Pages /en/ et /es/ à jour.");
+  console.log(stale ? `${stale} fichier(s) à régénérer : npm run build:i18n` : "Pages /en/ et /es/ et fr.json à jour.");
   process.exit(stale ? 1 : 0);
 }
-console.log(`${written} pages générées (${pages.length} pages × ${Object.keys(LANGS).length} langues), ${warnings.length} avertissement(s).`);
+console.log(`${written} pages générées (${pages.length} pages × ${Object.keys(LANGS).length} langues) + fr.json, ${warnings.length} avertissement(s).`);
