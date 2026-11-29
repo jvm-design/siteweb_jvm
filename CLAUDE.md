@@ -15,3 +15,12 @@ Ce projet a une mémoire persistante :
 ### En fin de session (obligatoire)
 1. Mets à jour `status.md` : état courant, prochaines étapes, date `maj`
 2. Choix technique notable → entrée en haut de `decisions.md`
+
+## Pages traduites /en/ et /es/ (générées)
+
+Les dossiers `en/` et `es/` sont **générés** par `tools/build-i18n.mjs` à partir des pages françaises et de `assets/i18n/*.json`. Ne jamais les éditer à la main.
+
+Après toute modification d'une page française (`index.html`, `pages/**`) ou d'un fichier `assets/i18n/*.json` :
+1. `npm run build:i18n` — régénère les 32 pages
+2. `npm run check:i18n` — doit répondre « à jour »
+3. Committer les pages générées avec la modification source

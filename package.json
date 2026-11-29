@@ -5,6 +5,8 @@
   "private": true,
   "scripts": {
     "dev": "npx --yes live-server --port=8765 --no-browser",
-    "issue-key": "bash tools/issue-key.sh"
+    "issue-key": "bash tools/issue-key.sh",
+    "build:i18n": "node tools/build-i18n.mjs",
+    "check:i18n": "node tools/build-i18n.mjs --check"
   }
 }
