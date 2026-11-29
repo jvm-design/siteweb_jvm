@@ -13,6 +13,7 @@
 - **Localisation** : Nantes, France
 - **Langues** : espagnol (langue maternelle), français (C2), anglais (C1)
 - **Site canonique** : https://jaime-vm.com
+- **Versions du site** : français (https://jaime-vm.com/), anglais (https://jaime-vm.com/en/), espagnol (https://jaime-vm.com/es/). Chaque page existe dans les trois langues à la même adresse, préfixée par `/en/` ou `/es/`.
 
 ## Glossaire d'acronymes
 

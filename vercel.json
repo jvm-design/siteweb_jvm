@@ -1,0 +1,16 @@
+{
+  "redirects": [
+    {
+      "source": "/((?!en(?:/|$)|es(?:/|$)|assets/|api/).*)",
+      "has": [{ "type": "query", "key": "lang", "value": "en" }],
+      "destination": "/en/$1",
+      "permanent": true
+    },
+    {
+      "source": "/((?!en(?:/|$)|es(?:/|$)|assets/|api/).*)",
+      "has": [{ "type": "query", "key": "lang", "value": "es" }],
+      "destination": "/es/$1",
+      "permanent": true
+    }
+  ]
+}

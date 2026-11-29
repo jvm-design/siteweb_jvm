@@ -3,8 +3,11 @@
 
    Source : les pages françaises (index.html, pages/**) + assets/i18n/<lang>.json.
    Sortie : <lang>/index.html, <lang>/pages/**, même arborescence que le français,
-            et assets/i18n/fr.json (le français extrait des pages, pour que le
-            sélecteur puisse revenir au français depuis une page /en/ ou /es/).
+            assets/i18n/fr.json (le français extrait des pages, pour que le
+            sélecteur puisse revenir au français depuis une page /en/ ou /es/),
+            et sitemap.xml complété : les entrées françaises restent la source
+            (lastmod, changefreq, priority) ; le script y ajoute les entrées
+            /en/ et /es/ et les liens hreflang de chaque URL.
 
    Le script reproduit ce que fait assets/js/i18n.js dans le navigateur :
      data-i18n       → texte (échappé)
@@ -224,6 +227,9 @@ function build(page, lang, dict) {
   src = src.replace(`<link rel="canonical" href="${frUrl}" />`, `<link rel="canonical" href="${langUrl}" />`);
   src = src.replace(`<meta property="og:url" content="${frUrl}" />`, `<meta property="og:url" content="${langUrl}" />`);
   if (!src.includes(`<link rel="canonical" href="${langUrl}" />`)) warnings.push(`${lang}/${page}: canonical non réécrit`);
+  for (const [code, url] of [["fr", frUrl], ["en", `${ORIGIN}/en/${page === "index.html" ? "" : page}`], ["es", `${ORIGIN}/es/${page === "index.html" ? "" : page}`], ["x-default", frUrl]]) {
+    if (!src.includes(`<link rel="alternate" hreflang="${code}" href="${url}" />`)) warnings.push(`${page}: hreflang ${code} manquant ou incorrect dans la page française`);
+  }
 
   // Les pages générées sont un niveau plus bas : assets en chemins absolus.
   // Les liens entre pages restent relatifs (même arborescence dans /<lang>/).
@@ -282,15 +288,52 @@ for (const page of pages) french.pages[`/${page}`] = extractFrench(page);
 const frenchJson = JSON.stringify(french, null, 2) + "\n";
 const frenchTarget = join(ROOT, "assets/i18n/fr.json");
 
+/* ——— sitemap.xml : entrées françaises + /en/ + /es/, avec hreflang ——— */
+function buildSitemap() {
+  const current = readFileSync(join(ROOT, "sitemap.xml"), "utf8");
+  const entries = [...current.matchAll(/<url>([\s\S]*?)<\/url>/g)]
+    .map((m) => ({
+      loc: (m[1].match(/<loc>([^<]+)<\/loc>/) || [])[1],
+      rest: ["lastmod", "changefreq", "priority"]
+        .map((tag) => (m[1].match(new RegExp(`<${tag}>[^<]*</${tag}>`)) || [])[0])
+        .filter(Boolean),
+    }))
+    .filter((e) => e.loc && !/^https:\/\/jaime-vm\.com\/(en|es)\//.test(e.loc));
+  const known = new Set(pages.map((p) => `${ORIGIN}/${p === "index.html" ? "" : p}`));
+  for (const e of entries) if (!known.has(e.loc)) warnings.push(`sitemap: ${e.loc} ne correspond à aucune page`);
+  for (const u of known) if (!entries.some((e) => e.loc === u)) warnings.push(`sitemap: ${u} absent du sitemap`);
+
+  const inLang = (loc, lang) => (lang === "fr" ? loc : loc.replace(ORIGIN + "/", `${ORIGIN}/${lang}/`));
+  let out = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
+  for (const e of entries) {
+    for (const lang of ["fr", ...Object.keys(LANGS)]) {
+      out += `  <url>\n    <loc>${inLang(e.loc, lang)}</loc>\n`;
+      for (const [code, l] of [["fr", "fr"], ["en", "en"], ["es", "es"], ["x-default", "fr"]]) {
+        out += `    <xhtml:link rel="alternate" hreflang="${code}" href="${inLang(e.loc, l)}" />\n`;
+      }
+      for (const r of e.rest) out += `    ${r}\n`;
+      out += "  </url>\n";
+    }
+  }
+  return out + "</urlset>\n";
+}
+const sitemapXml = buildSitemap();
+const sitemapTarget = join(ROOT, "sitemap.xml");
+
 let stale = 0;
 let written = 0;
 if (CHECK) {
+  if (readFileSync(sitemapTarget, "utf8") !== sitemapXml) {
+    stale++;
+    console.error("périmé : sitemap.xml");
+  }
   if (!existsSync(frenchTarget) || readFileSync(frenchTarget, "utf8") !== frenchJson) {
     stale++;
     console.error("périmé : assets/i18n/fr.json");
   }
 } else {
   writeFileSync(frenchTarget, frenchJson);
+  writeFileSync(sitemapTarget, sitemapXml);
 }
 for (const lang of Object.keys(LANGS)) {
   const dict = JSON.parse(readFileSync(join(ROOT, `assets/i18n/${lang}.json`), "utf8"));
@@ -312,7 +355,7 @@ for (const lang of Object.keys(LANGS)) {
 
 for (const w of warnings) console.warn(`attention — ${w}`);
 if (CHECK) {
-  console.log(stale ? `${stale} fichier(s) à régénérer : npm run build:i18n` : "Pages /en/ et /es/ et fr.json à jour.");
+  console.log(stale ? `${stale} fichier(s) à régénérer : npm run build:i18n` : "Pages /en/ et /es/, fr.json et sitemap.xml à jour.");
   process.exit(stale ? 1 : 0);
 }
-console.log(`${written} pages générées (${pages.length} pages × ${Object.keys(LANGS).length} langues) + fr.json, ${warnings.length} avertissement(s).`);
+console.log(`${written} pages générées (${pages.length} pages × ${Object.keys(LANGS).length} langues) + fr.json + sitemap.xml, ${warnings.length} avertissement(s).`);

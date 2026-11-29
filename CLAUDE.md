@@ -24,3 +24,5 @@ Après toute modification d'une page française (`index.html`, `pages/**`) ou d'
 1. `npm run build:i18n` — régénère les 32 pages
 2. `npm run check:i18n` — doit répondre « à jour »
 3. Committer les pages générées avec la modification source
+
+Le même script complète `sitemap.xml` : seules les entrées françaises se maintiennent à la main (`<lastmod>` notamment) ; les entrées `/en/`, `/es/` et les liens hreflang sont régénérés. Chaque page française porte ses 4 balises hreflang (fr, en, es, x-default) ; le script avertit si elles manquent. Les anciens liens `?lang=en|es` sont redirigés par `vercel.json`.
