@@ -1,21 +1,19 @@
 // Vercel serverless function — POST /api/verify-key
 //
-// Validates a magickey submitted from the lock modal. Hashes the input and
-// looks it up first in PERMANENT_HASHES (in-memory, for legacy/override keys)
-// then in Vercel KV (where dynamically issued keys live with a TTL).
+// Validates a magickey submitted from the lock modal : first against
+// PERMANENT_HASHES (in-memory, for legacy/override keys), then as a signed
+// key issued by /api/request-key (signature + expiry, see _signed-key.js).
+// Nothing is read from a database.
 //
 // Returns 200 { ok: true | false } in all valid-input cases. 4xx for malformed
-// requests. Never reveals which store matched or why a key was rejected.
+// requests. Never reveals which check matched or why a key was rejected.
 //
-// Required env vars when KV-backed dynamic keys are in use :
-//   KV_REST_API_URL      Auto-injected when an Upstash Redis store is
-//                        connected via the Vercel Marketplace.
-//   KV_REST_API_TOKEN    Auto-injected (same as above).
-//                        UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN
-//                        are accepted as fallbacks under the newer naming.
-// If both pairs are absent, only PERMANENT_HASHES is consulted.
+// Required env var for signed keys :
+//   LOCK_SIGNING_SECRET  Same value as for /api/request-key. If absent, only
+//                        PERMANENT_HASHES is consulted.
 
 const crypto = require("crypto");
+const { verifyKey } = require("./_signed-key");
 
 // Permanent / override hashes — keys that never expire. Add a hash here only
 // when you want a permanent backdoor (e.g. your own master key). Most keys
@@ -26,27 +24,6 @@ const PERMANENT_HASHES = new Set([
 
 const sha256Hex = (s) =>
   crypto.createHash("sha256").update(s, "utf8").digest("hex");
-
-function kvCreds() {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
-  return { url: url.replace(/\/$/, ""), token };
-}
-
-async function kvGet(key) {
-  const { url, token } = kvCreds();
-  if (!url || !token) return null;
-  try {
-    const r = await fetch(`${url}/get/${encodeURIComponent(key)}`, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-    if (!r.ok) return null;
-    const data = await r.json();
-    return data && data.result !== undefined ? data.result : null;
-  } catch (_) {
-    return null;
-  }
-}
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
@@ -66,8 +43,7 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ ok: true });
   }
 
-  const stored = await kvGet(`magickey:${hash}`);
-  if (stored !== null) {
+  if (verifyKey(input)) {
     return res.status(200).json({ ok: true });
   }
 

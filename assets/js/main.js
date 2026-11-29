@@ -1547,9 +1547,9 @@ const LOCK_MAILTO = "jaime.vile@gmail.com";
    Useful if you want to handle every access manually for a period. */
 const LOCK_KEY_ENTRY_ENABLED = true;
 /* Key validation is server-side. The plaintext key submitted by the visitor
-   is POSTed to /api/verify-key, which hashes it and looks it up in the
-   permanent hashes (declared in api/verify-key.js) and Vercel KV (where
-   dynamically issued keys live with a TTL).
+   is POSTed to /api/verify-key, which checks it against the permanent
+   hashes (declared in api/verify-key.js), then as a signed key carrying its
+   own expiry date (api/_signed-key.js — no database involved).
    Keys are issued automatically by /api/request-key when a visitor submits
    the request form — no manual step required.  */
 

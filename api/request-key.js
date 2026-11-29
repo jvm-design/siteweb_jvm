@@ -1,20 +1,16 @@
 // Vercel serverless function — POST /api/request-key
 //
-// Receives the lock-modal request form, generates a fresh per-request key,
-// stores its SHA-256 hash in Vercel KV with a TTL, and emails the plaintext
-// key (along with requester info) to the site owner. The owner then forwards
-// the key to the requester — never has to edit code.
+// Receives the lock-modal request form, generates a fresh signed key that
+// expires on its own (see _signed-key.js — nothing is stored anywhere), and
+// emails the plaintext key (along with requester info) to the site owner. The
+// owner then forwards the key to the requester — never has to edit code.
 //
 // Returns 200 { ok: true } on success, 4xx on validation error, 5xx on backend failure.
 //
 // Required env vars (set in Vercel project settings → Environment Variables) :
 //   RESEND_API_KEY       API key from resend.com (free tier : 100 emails/day)
-//   KV_REST_API_URL      Auto-injected when an Upstash Redis store is
-//                        connected via the Vercel Marketplace (the legacy
-//                        "Vercel KV" branding was sunset in 2025).
-//   KV_REST_API_TOKEN    Auto-injected (same as above).
-//                        UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN
-//                        are accepted as fallbacks under the newer naming.
+//   LOCK_SIGNING_SECRET  Random string, at least 32 characters, used to sign
+//                        the keys. Changing it invalidates every issued key.
 //
 // Optional env vars :
 //   REQUEST_TO           Destination address (defaults to jaime.vile@gmail.com)
@@ -23,7 +19,7 @@
 //   LOCK_KEY_HINT        Free-text reminder appended to every notification
 //                        email (e.g. permanent override keys). Optional.
 
-const crypto = require("crypto");
+const { issueKey, signingSecret } = require("./_signed-key");
 
 const DEFAULT_TO = "jaime.vile@gmail.com";
 const DEFAULT_FROM = "JVM Portfolio <onboarding@resend.dev>";
@@ -45,29 +41,6 @@ const escapeHtml = (s) =>
     "'": "&#39;",
   })[c]);
 
-const sha256Hex = (s) => crypto.createHash("sha256").update(s, "utf8").digest("hex");
-const randomKey = () => crypto.randomBytes(18).toString("base64url");
-
-function kvCreds() {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
-  return { url: url.replace(/\/$/, ""), token };
-}
-
-async function kvSetEx(key, value, ttlSeconds) {
-  const { url, token } = kvCreds();
-  if (!url || !token) throw new Error("KV not configured");
-  const r = await fetch(`${url}/setex/${encodeURIComponent(key)}/${ttlSeconds}`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "text/plain" },
-    body: value,
-  });
-  if (!r.ok) {
-    const detail = await r.text().catch(() => "");
-    throw new Error(`KV setex ${r.status} ${detail}`);
-  }
-}
-
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -78,6 +51,11 @@ module.exports = async function handler(req, res) {
   if (!apiKey) {
     console.error("RESEND_API_KEY is not set");
     return res.status(500).json({ error: "Service d'envoi non configuré." });
+  }
+
+  if (!signingSecret()) {
+    console.error("LOCK_SIGNING_SECRET is not set (or shorter than 32 characters)");
+    return res.status(500).json({ error: "Service de clés non configuré." });
   }
 
   const body = req.body || {};
@@ -107,20 +85,7 @@ module.exports = async function handler(req, res) {
   const ttlDays = Math.max(1, Number(process.env.KEY_TTL_DAYS) || DEFAULT_TTL_DAYS);
   const ttlSeconds = ttlDays * 86400;
 
-  const issuedKey = randomKey();
-  const issuedHash = sha256Hex(issuedKey);
-  const meta = {
-    requester: email,
-    issued: new Date().toISOString(),
-    ttl_days: ttlDays,
-  };
-
-  try {
-    await kvSetEx(`magickey:${issuedHash}`, JSON.stringify(meta), ttlSeconds);
-  } catch (e) {
-    console.error("KV store failed:", e);
-    return res.status(502).json({ error: "Service indisponible. Réessayez ou écrivez directement à jaime.vile@gmail.com." });
-  }
+  const issuedKey = issueKey(ttlSeconds);
 
   const to = process.env.REQUEST_TO || DEFAULT_TO;
   const from = process.env.REQUEST_FROM || DEFAULT_FROM;
