@@ -42,7 +42,7 @@ Product Manager hands-on : je pars de l'utilisateur et je relie ses besoins au b
 
 ## Études de cas — TNS (The Next Stories) / Autoya (2025–2026)
 
-- [Autoya — Webapp](https://jaime-vm.com/pages/work/autoya-webapp.html) : Plateforme SaaS B2B pour concessionnaires automobiles. Chief Product Officer, seul designer/Product Manager sur le projet, en binôme avec le CTO. React 19 / TypeScript, Feature-Sliced Design, design system monochrome.
+- [Autoya — Webapp](https://jaime-vm.com/pages/work/autoya-webapp.html) : Plateforme SaaS B2B pour concessionnaires automobiles. Chief Product Officer et founding product designer, en binôme avec le CTO ; une product designer junior a rejoint le projet dans un second temps (maintenance et petites évolutions). React 19 / TypeScript, Feature-Sliced Design, design system monochrome.
 - [Autoya — Mobile](https://jaime-vm.com/pages/work/autoya-mobile.html) : App mobile iOS / Android pour vendeurs en concession. Flutter, design system partagé avec la webapp, publication App Store & Google Play décembre 2025.
 
 ## Études de cas — Merim Groupe (2023–2024)

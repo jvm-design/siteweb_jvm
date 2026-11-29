@@ -1642,6 +1642,7 @@ const lockEnsureModal = () => {
         <div class="lock-field lock-field--hp" aria-hidden="true">
           <label>Ne rien remplir<input type="text" name="hp" tabindex="-1" autocomplete="off" /></label>
         </div>
+        <p class="lock-error" data-lock-request-error hidden data-i18n="lock.request.error">Envoi impossible pour le moment. Écrivez-moi directement à jaime.vile@gmail.com.</p>
         <div class="lock-form__actions">
           <button type="submit" class="lock-btn" data-lock-submit data-i18n="lock.request.submit">Envoyer →</button>
         </div>
@@ -1705,6 +1706,8 @@ const lockEnsureModal = () => {
     f.classList.remove("is-checking");
     const submitBtn = f.querySelector("[data-lock-submit]");
     const submitLabel = submitBtn.textContent;
+    const requestErr = f.querySelector("[data-lock-request-error]");
+    if (requestErr) requestErr.hidden = true;
     submitBtn.disabled = true;
     submitBtn.textContent = "Envoi…";
     try {
@@ -1723,9 +1726,13 @@ const lockEnsureModal = () => {
       if (r.ok && data.ok) {
         f.reset();
         lockSwitchView("thanks");
+      } else if (requestErr) {
+        // Server refused or a backend (key store, mailer) is down: say so.
+        requestErr.hidden = false;
       }
     } catch (_) {
-      // Silent fail — re-enable the button and let the user retry.
+      // Network failure: say so, re-enable the button and let the user retry.
+      if (requestErr) requestErr.hidden = false;
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = submitLabel;
