@@ -65,7 +65,22 @@
       "about.p3": "Me gusta ir <strong>architecture-first</strong>: Cursor Rules, PRD formalizados, Definition of Done. También me interesa el <strong>motion purposeful</strong> (GSAP, easing físico) y meter workflows de IA en la research de usuario y la delivery.",
       "about.p4": "Más de 12 años de experiencia, 8 de ellos en <strong>finanzas y control de gestión</strong> (hasta director financiero) antes del producto. En producto, antes de TNS: Product Manager &amp; Product Designer y primera contratación de design en <strong>Merim Groupe</strong>, designer de agencia en <strong>The Design Crew</strong> (Pass Culture, Vendredi, Heetch) y freelance en <strong>Eximion</strong>.",
       "about.p5": "En lo comunitario, soy voluntario en <strong>FrenchProduit</strong> (animación de meetups, speaker en FLUPA Nantes 2025).",
-      "about.p6": "Idiomas: español (nativo), francés (C2), inglés (C1)."
+      "about.p6": "Idiomas: español (nativo), francés (C2), inglés (C1).",
+      "about.faq.title": "Preguntas frecuentes",
+      "about.faq.q1": "¿Quién es Jaime Villegas Maira?",
+      "about.faq.a1": "Product Manager hands-on con base en Nantes, ex-Chief Product Officer de TNS (The Next Stories), creador de Autoya — SaaS automotive B2B/B2C. Más de 12 años de experiencia, 8 de ellos en finanzas y control de gestión (hasta director financiero) antes del producto. Disponible para un puesto de Product Manager.",
+      "about.faq.q2": "¿Qué significa TNS?",
+      "about.faq.a2": "TNS es el acrónimo de The Next Stories, la empresa francesa creadora del SaaS automotive Autoya. Jaime Villegas Maira fue su Chief Product Officer de 2025 a 2026.",
+      "about.faq.q3": "¿Dónde vive Jaime Villegas Maira?",
+      "about.faq.a3": "En Nantes, Francia. Disponible para un puesto de Product Manager, en remoto o en híbrido.",
+      "about.faq.q4": "¿Cuál es la trayectoria profesional de Jaime Villegas Maira?",
+      "about.faq.a4": "Chief Product Officer de TNS (The Next Stories, Autoya) de 2025 a 2026. Antes: Product Manager & Product Designer y primera contratación de design en Merim Groupe (food tech, 2023–2024), Product Designer de agencia en The Design Crew (Pass Culture, Vendredi, Heetch — 2023), freelance en Eximion (crypto / FinTech, 2022–2023) y RestoApp (food tech, 2025). Antes del producto: 8 años en finanzas y control de gestión, hasta el puesto de director financiero.",
+      "about.faq.q5": "¿Qué idiomas habla Jaime Villegas Maira?",
+      "about.faq.a5": "Español (nativo), francés (nivel C2) e inglés (nivel C1).",
+      "about.faq.q6": "¿En qué trabajó Jaime Villegas Maira en TNS (The Next Stories) / Autoya?",
+      "about.faq.a6": "Como Chief Product Officer (2025–2026): visión de producto, roadmap, backlog y delivery end-to-end de Autoya, plataforma SaaS B2B para concesionarios de coches: webapp React 19 / TypeScript (Feature-Sliced Design) y app móvil Flutter, publicada en App Store y Google Play en diciembre de 2025. Equipo multidisciplinar de 6 (back, front, mobile, design), en dúo con el CTO.",
+      "about.faq.q7": "¿Cómo contactar con Jaime Villegas Maira?",
+      "about.faq.a7": "Por email en jaime.vile@gmail.com, por teléfono en el +33 6 52 05 72 39 o por LinkedIn (jaimevillegasmaira). Consulta la página Contacto para todos los canales."
     },
     "/pages/contact.html": {
       "_meta": {
