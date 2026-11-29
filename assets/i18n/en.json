@@ -43,34 +43,34 @@
   "pages": {
     "/index.html": {
       "_meta": {
-        "title": "Jaime Villegas Maira — Lead Product Designer & Product Manager in Nantes",
-        "description": "Jaime Villegas Maira, Lead Product Designer & Product Manager at TNS (The Next Stories), maker of Autoya — B2B/B2C automotive SaaS. 12+ years in product, design systems and delivery — Nantes."
+        "title": "Jaime Villegas Maira — Product Lead in Nantes",
+        "description": "Jaime Villegas Maira, hands-on Product Lead in Nantes, former CPO at TNS (The Next Stories, maker of Autoya — automotive SaaS). 12+ years of experience, including 8 in finance and financial control. Available."
       },
-      "intro-role": "Lead Product Designer &amp; Product Manager at <a href=\"https://www.linkedin.com/showcase/autoya-app/\" target=\"_blank\" rel=\"noopener\">TNS (The Next Stories)</a> — Nantes.",
-      "item.tns.meta": "2025–present · Lead Product Designer & Product Manager · Mobility / automotive SaaS",
-      "item.restoapp.meta": "2025 · Freelance Product Designer · Food tech / Mobile app",
-      "item.merim.meta": "2023–2024 · Product Designer & Product Manager · Food tech / Restaurants",
+      "intro-role": "Hands-on Product Lead, former CPO at <a href=\"https://www.linkedin.com/showcase/autoya-app/\" target=\"_blank\" rel=\"noopener\">TNS (The Next Stories)</a>. I start from the user and connect their needs to the business and the strategy. Available — Nantes.",
+      "item.tns.meta": "2025–2026 · Chief Product Officer · Mobility / automotive SaaS",
+      "item.restoapp.meta": "2025 · Freelance Product Manager · Food tech / Mobile app",
+      "item.merim.meta": "2023–2024 · Product Manager & Product Designer · Food tech / Restaurants",
       "item.tdc.meta": "2023 · Product Designer (agency) · Culture, HR, Mobility",
       "item.eximion.meta": "2022–2023 · Product Designer (freelance) · Crypto / FinTech",
       "item.frenchproduit.meta": "2025–present · Volunteer / Speaker · Product community"
     },
     "/pages/about.html": {
       "_meta": {
-        "title": "About — Jaime Villegas Maira, Lead Product Designer & Product Manager",
-        "description": "Jaime Villegas Maira's path: Lead Product Designer & Product Manager at TNS (The Next Stories, maker of Autoya), ex-Merim Groupe, ex-The Design Crew (Pass Culture, Heetch, Vendredi), freelance at Eximion. 12+ years, Nantes."
+        "title": "About — Jaime Villegas Maira, Product Lead",
+        "description": "Jaime Villegas Maira's path: Product Lead, former Chief Product Officer at TNS (The Next Stories, maker of Autoya, 2025–2026), ex-Merim Groupe, ex-The Design Crew (Pass Culture, Heetch, Vendredi). 8 years in finance before product. Nantes."
       },
       "about.title": "About",
-      "about.p1": "Product Leader at the crossroads of <strong>design</strong> and <strong>management</strong>, 12+ years of experience*. Currently <strong>Lead Product Designer &amp; Product Manager at TNS (The Next Stories)</strong>, maker of Autoya — B2B/B2C automotive SaaS.",
-      "about.p2": "I drive the vision, the design system and end-to-end delivery with a team of 6 (back, front, mobile, design). Shipped on the App Store and Google Play in December 2025.",
+      "about.p1": "<strong>Hands-on</strong> Product Lead, former <strong>Chief Product Officer at TNS (The Next Stories)</strong>, maker of Autoya — B2B/B2C automotive SaaS (2025–2026). I start from the user and connect their needs to the business and the strategy. <strong>Available</strong>.",
+      "about.p2": "At TNS, I drove the vision, the roadmap and delivery with a team of 6 (back, front, mobile, design): backlog, user stories, Agile/Scrum rituals. Shipped on the App Store and Google Play in December 2025. <strong>PSPO-AI</strong> certification in progress (2026).",
       "about.p3": "I love going <strong>architecture-first</strong>: Cursor Rules, formalized PRDs, a clear Definition of Done. I'm also into <strong>purposeful motion</strong> (GSAP, physics-based easing) and weaving AI workflows into user research and delivery.",
-      "about.p4": "Before TNS, I was the first design hire at <strong>Merim Groupe</strong>, an agency designer at <strong>The Design Crew</strong> (Pass Culture, Vendredi, Heetch), and freelanced on <strong>Eximion</strong>.",
+      "about.p4": "12+ years of experience, including 8 in <strong>finance and financial control</strong> (up to CFO) before product. On the product side, before TNS: Product Manager &amp; Product Designer and first design hire at <strong>Merim Groupe</strong>, an agency designer at <strong>The Design Crew</strong> (Pass Culture, Vendredi, Heetch), and freelanced on <strong>Eximion</strong>.",
       "about.p5": "On the community side, I volunteer with <strong>FrenchProduit</strong> (running meetups, speaker at FLUPA Nantes 2025).",
       "about.p6": "Languages: Spanish (native), French (C2), English (C1)."
     },
     "/pages/contact.html": {
       "_meta": {
         "title": "Contact — Jaime Villegas Maira (Nantes)",
-        "description": "Get in touch with Jaime Villegas Maira, Lead Product Designer & Product Manager at TNS (The Next Stories) in Nantes: email jaime.vile@gmail.com, phone +33 6 52 05 72 39, LinkedIn, GitHub."
+        "description": "Get in touch with Jaime Villegas Maira, Product Lead in Nantes, former CPO at TNS (The Next Stories), available: email jaime.vile@gmail.com, phone +33 6 52 05 72 39, LinkedIn, GitHub."
       },
       "contact.title": "Contact",
       "contact.lead": "A message, an idea, a collaboration — drop me a line.",
@@ -81,7 +81,7 @@
     "/pages/work.html": {
       "_meta": {
         "title": "Work — Jaime Villegas Maira (Autoya, Merim, Heetch, Pass Culture…)",
-        "description": "Jaime Villegas Maira's portfolio, Lead Product Designer & Product Manager: Autoya (TNS — The Next Stories, automotive SaaS), Merim Groupe (design system, POS, BI, drive-thru), The Design Crew (Pass Culture, Heetch, Vendredi), Eximion, RestoApp, Tie Break."
+        "description": "Jaime Villegas Maira's portfolio, Product Lead: Autoya (TNS — The Next Stories, automotive SaaS), Merim Groupe (design system, POS, BI, drive-thru), The Design Crew (Pass Culture, Heetch, Vendredi), Eximion, RestoApp, Tie Break."
       },
       "work.title": "Work",
       "work.filter.all": "All projects →",
@@ -103,8 +103,8 @@
       "work.meta.tdc-heetch": "The Design Crew · Urban mobility",
       "work.meta.tdc-passculture": "The Design Crew · Cultural access",
       "work.meta.tie-break": "Side project · iOS padel app",
-      "work.pmeta.autoya-mobile": "TNS (The Next Stories) · iOS / Android app · 2025",
-      "work.pmeta.autoya-webapp": "TNS (The Next Stories) · B2B SaaS platform · 2025",
+      "work.pmeta.autoya-mobile": "TNS (The Next Stories) · iOS / Android app · 2025–2026",
+      "work.pmeta.autoya-webapp": "TNS (The Next Stories) · B2B SaaS platform · 2025–2026",
       "work.pmeta.merim-design-system": "Merim Groupe · Tokens, components, docs · 2023–24",
       "work.pmeta.merim-caisse": "Merim Groupe · Quick-service POS · 2023–24",
       "work.pmeta.merim-reporting": "Merim Groupe · Restaurant BI & analytics · 2023–24",
@@ -130,19 +130,19 @@
     },
     "/pages/work/autoya-mobile.html": {
       "_meta": {
-        "title": "Autoya — Mobile · TNS (The Next Stories) · 2025 — Jaime Villegas Maira",
-        "description": "Case study: Autoya — iOS / Android mobile app for car-dealership salespeople. Lead Product Designer & Product Manager at TNS (The Next Stories) — Flutter, monochrome design system shared with the webapp, App Store & Google Play release December 2025."
+        "title": "Autoya — Mobile · TNS (The Next Stories) · 2025–2026 — Jaime Villegas Maira",
+        "description": "Case study: Autoya — iOS / Android mobile app for car-dealership salespeople. Chief Product Officer at TNS (The Next Stories) — Flutter, monochrome design system shared with the webapp, App Store & Google Play release December 2025."
       },
       "am.lead": "A pro photo studio in a salesperson's pocket.",
       "am.desc1": "B2B/B2C mobile app for car dealerships: capture, AI cut-out and vehicle listing publishing. Flutter, iOS + Android.",
-      "am.desc2": "Lead Product Designer &amp; Product Manager, paired with the CTO. Live on <a class=\"store-link\" href=\"https://apps.apple.com/us/app/autoya/id6755676340?ppid=93f4f931-95bf-4a46-a928-9e45c26f8746\" target=\"_blank\" rel=\"noopener\"><strong>App Store</strong><svg class=\"store-link__icon\" viewBox=\"0 0 24 24\" width=\"12\" height=\"12\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M7 17L17 7M9 7h8v8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a> and <a class=\"store-link\" href=\"https://play.google.com/store/apps/details?id=com.tns.autoya\" target=\"_blank\" rel=\"noopener\"><strong>Google Play</strong><svg class=\"store-link__icon\" viewBox=\"0 0 24 24\" width=\"12\" height=\"12\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M7 17L17 7M9 7h8v8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a> since December 2025.",
+      "am.desc2": "Chief Product Officer, paired with the CTO. Live on <a class=\"store-link\" href=\"https://apps.apple.com/us/app/autoya/id6755676340?ppid=93f4f931-95bf-4a46-a928-9e45c26f8746\" target=\"_blank\" rel=\"noopener\"><strong>App Store</strong><svg class=\"store-link__icon\" viewBox=\"0 0 24 24\" width=\"12\" height=\"12\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M7 17L17 7M9 7h8v8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a> and <a class=\"store-link\" href=\"https://play.google.com/store/apps/details?id=com.tns.autoya\" target=\"_blank\" rel=\"noopener\"><strong>Google Play</strong><svg class=\"store-link__icon\" viewBox=\"0 0 24 24\" width=\"12\" height=\"12\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M7 17L17 7M9 7h8v8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a> since December 2025.",
       "am.thumb1": "Immersive onboarding — first launch, preference calibration.",
       "am.thumb2": "Discover — personalized vehicle feed, quick filters.",
       "am.thumb3": "Vehicle page — gallery, specs, purposeful motion.",
       "am.thumb4": "Paywall & in-app purchase — credit packs, RevenueCat, IAP.",
       "am.role.kicker": "My role",
       "am.role.lead": "End-to-end product ownership: vision, roadmap, prioritization, specs, design system, delivery.",
-      "am.role.p": "I lead a team of 5 developers (backend, web front, Flutter, tech lead) and 1 product designer, working directly with the CEO and CTO. I own the trade-offs in front of clients (Ewigo, Dubreuil, CentraCar).",
+      "am.role.p": "I led a team of 5 developers (backend, web front, Flutter, tech lead) and 1 product designer, working directly with the CEO and CTO. I owned the trade-offs in front of clients (Ewigo, Dubreuil, CentraCar).",
       "am.role.li1": "<strong>Design</strong> — full design system (tokens, components, motion), 17-shots template, capture screens, paywall, onboarding.",
       "am.role.li2": "<strong>Product</strong> — quarterly roadmap, 20+ Linear cycles, 300+ issues, formalized Definition of Done, weekly sprint planning.",
       "am.role.li3": "<strong>Strategy</strong> — self-service monetization model (IAP + RevenueCat + Stripe), multi-org architecture, B2B/B2C pricing.",
@@ -167,19 +167,19 @@
     },
     "/pages/work/autoya-webapp.html": {
       "_meta": {
-        "title": "Autoya — Webapp · TNS (The Next Stories) · 2025 — Jaime Villegas Maira",
+        "title": "Autoya — Webapp · TNS (The Next Stories) · 2025–2026 — Jaime Villegas Maira",
         "description": "Case study: Autoya — B2B SaaS webapp for dealerships, networks and multi-site groups. AI cut-out studio, generation pipelines (composite, video, voice-over), native DMS integration. React 19, TypeScript, Feature-Sliced Design, monochrome design system."
       },
       "aw.lead": "Automotive visual production, reinvented.",
       "aw.desc1": "B2B SaaS platform for dealerships, networks and multi-site groups: AI cut-out studio, automated generation pipelines (composite, video, voice-over) and native DMS integration. A raw stock photo becomes a premium visual in a few clicks instead of a few days.",
-      "aw.desc2": "Lead Product Designer & Product Manager — sole designer/Product Manager on the project, paired with the CTO. React 19 / TypeScript / Vite, Feature-Sliced Design architecture, monochrome design system shared with the Flutter mobile app.",
+      "aw.desc2": "Chief Product Officer — sole designer/Product Manager on the project, paired with the CTO. React 19 / TypeScript / Vite, Feature-Sliced Design architecture, monochrome design system shared with the Flutter mobile app.",
       "aw.thumb1": "Cutout Studio — magnetic canvas, AI cut-out, background templates.",
       "aw.thumb2": "Workflows — orchestrated AI pipelines (composite, video, voice-over, DMS).",
       "aw.thumb3": "Orgs &amp; groups — multi-tenant, network view, shared credits.",
       "aw.thumb4": "Billing — org-level credits (FIFO + rolling expiry), Stripe self-service.",
       "aw.role.kicker": "My role",
       "aw.role.lead": "End-to-end product ownership of the web app: vision, roadmap, specs, design system, delivery — sole designer/Product Manager on the project.",
-      "aw.role.p": "I work paired with the CTO, directly with the CEO. I own the automotive discovery, the SaaS solution framing, the B2B positioning and the credit-based monetization model.",
+      "aw.role.p": "I worked paired with the CTO, directly with the CEO. I owned the automotive discovery, the SaaS solution framing, the B2B positioning and the credit-based monetization model.",
       "aw.role.li1": "<strong>Design</strong> — documented monochrome design system (CSS tokens, 30+ rules, shadcn/ui + Radix, Motion), detailed UX specs for dashboard, studio, settings, auth, onboarding.",
       "aw.role.li2": "<strong>Product</strong> — 15+ spec docs, end-to-end flows (auth → onboarding → production → DMS), backlog prioritization, acceptance criteria, 300+ issues across 20+ Linear cycles.",
       "aw.role.li3": "<strong>Strategy</strong> — multi-tenant orgs + groups model, credits + Stripe monetization, multi-site network targeting.",
@@ -210,7 +210,7 @@
       },
       "mds.lead": "Getting a design system out of Figma — and getting the team to adopt it.",
       "mds.desc1": "Taking over a design system stalled for 6 months — a project inherited from an outside vendor, a pile-up of custom components, ageing interfaces. Foundations rebuilt on international standards, delivered in Figma <em>and</em> as a code library consumable by the whole front-end and product team.",
-      "mds.desc2": "Lead Product Designer & Product Manager, first design hire. Governance through weekly contribution, progressive migration of Merim's app portfolio (Reporting, Checkout, Drive-thru).",
+      "mds.desc2": "Product Manager & Product Designer, first design hire. Governance through weekly contribution, progressive migration of Merim's app portfolio (Reporting, Checkout, Drive-thru).",
       "mds.thumb1": "Tokens &amp; foundations — type, color, spacing, elevation.",
       "mds.thumb2": "Components — Figma library synced with the code library.",
       "mds.thumb3": "Reporting migration — pilot module, proof of value.",
@@ -247,7 +247,7 @@
       },
       "mc.lead": "A faster checkout, without relearning the moves.",
       "mc.desc1": "Redesign of the Checkout module — touch POS for quick-service restaurants. Optimizing the critical workflows (order entry, modifiers, offline/degraded network mode) and moving onto the Merim design system, without breaking habits for already-trained cashiers.",
-      "mc.desc2": "Lead Product Designer & Product Manager, from discovery to delivering the JIRA specs for estimation sessions. UI run with a dedicated product designer.",
+      "mc.desc2": "Product Manager & Product Designer, from discovery to delivering the JIRA specs for estimation sessions. UI run with a dedicated product designer.",
       "mc.thumb1": "Main screen — product grid, persistent order, cashier shortcuts.",
       "mc.thumb2": "Modifiers — persistent side-panel, order always visible.",
       "mc.thumb3": "Offline mode — client-first operation, local queue, deferred sync.",
@@ -284,7 +284,7 @@
       },
       "mr.lead": "Read your restaurant at a glance.",
       "mr.desc1": "Redesign of Dash — real-time web platform for restaurant owners and managers. Sales, finance and customer-service KPIs, operational drill-down. Pilot module of the migration to the Merim design system — first proof ground before the Checkout and Drive-thru modules.",
-      "mr.desc2": "Lead Product Designer & Product Manager, from discovery to delivering the JIRA specs. UI/UX run with two dedicated product designers.",
+      "mr.desc2": "Product Manager & Product Designer, from discovery to delivering the JIRA specs. UI/UX run with two dedicated product designers.",
       "mr.thumb1": "Overview — top sales, finance and customer-service KPIs.",
       "mr.thumb2": "Persona views — owner, manager, accountant.",
       "mr.thumb3": "Drill-down — by product, time slot, employee, location.",
@@ -322,7 +322,7 @@
       },
       "mdt.lead": "Spot drive-thru performance before it slips.",
       "mdt.desc1": "Redesign of the Drive-thru module — a real-time monitoring system for fast-food managers. Per-lane operational steering, threshold alerts, intervention before friction. Continuous optimization of drive-thru efficiency and customer experience.",
-      "mdt.desc2": "Lead Product Designer & Product Manager, from discovery to delivering the JIRA specs. UI run with a dedicated product designer.",
+      "mdt.desc2": "Product Manager & Product Designer, from discovery to delivering the JIRA specs. UI run with a dedicated product designer.",
       "mdt.thumb1": "Real-time steering — per-lane view, queue status, time in progress.",
       "mdt.thumb2": "Breakdown — order, payment, pickup time by step.",
       "mdt.thumb3": "Threshold alerts — color codes, manager escalation.",
@@ -398,7 +398,7 @@
       },
       "ra.lead": "A platform that speaks restaurant, not generic SaaS.",
       "ra.desc1": "Multi-tenant B2B SaaS platform for restaurant networks and venues. iOS app: per-venue real-time chat, sales analytics, network and subscription management, POS / delivery / booking integrations.",
-      "ra.desc2": "Freelance Lead Product Manager & Product Designer. Product vision, data architecture, Figma → SwiftUI design system.",
+      "ra.desc2": "Freelance Product Manager. Product vision, data architecture, Figma → SwiftUI design system.",
       "ra.thumb1": "iOS app — operational home, KPIs, multi-venue selection.",
       "ra.thumb2": "Chat hub — per-venue channels, DMs, operational hashtags.",
       "ra.thumb3": "Web admin panel — network, accounts, integrations, subscriptions.",
