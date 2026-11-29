@@ -11,6 +11,9 @@
      data-i18n-html  → HTML inséré tel quel
      data-i18n-attr  → attributs ("attr:clé;attr:clé")
      _meta           → <title>, description, og:, twitter:
+     JSON-LD         → traduit lui aussi (ce que le JS ne fait pas) : textes repris
+                       des clés de la page, sinon de la section "jsonld" du
+                       dictionnaire ; URLs de page et inLanguage par langue
    et ajoute ce que le JS ne peut pas faire pour un crawler : <html lang>,
    og:locale, canonical et og:url propres à la langue, chemins d'assets absolus.
 
@@ -105,6 +108,76 @@ function setMeta(src, attr, name, value, page) {
   return src.replace(re, (_, a, b) => a + escAttr(value) + b);
 }
 
+/* ——— JSON-LD ———
+   Une chaîne est traduite, dans l'ordre : par la traduction d'une clé de la page
+   qui a exactement ce texte en français (FAQ, accroches, meta description…),
+   puis par dict.jsonld.strings. Les propriétés de TEXTE doivent être résolues,
+   sinon le build avertit ; les noms propres et sujets inconnus sont conservés. */
+const LD_TEXT = new Set(["description", "headline", "text", "jobTitle"]);
+const LD_NAME = new Set(["name", "about", "knowsAbout"]);
+const LD_FIXED_NODES = new Set(["Person", "WebSite"]); // une seule entité pour tout le site
+
+function translateJsonLd(src, page, lang, dict, frPage) {
+  const re = /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/;
+  const m = src.match(re);
+  if (!m) return src;
+  const cfg = LANGS[lang];
+  const pageDict = (dict.pages || {})[`/${page}`] || {};
+  const common = dict.common || {};
+  const strings = (dict.jsonld && dict.jsonld.strings) || {};
+  const terms = (dict.jsonld && dict.jsonld.terms) || {};
+
+  // texte français de la page → sa traduction
+  const fromPage = new Map();
+  for (const [key, value] of Object.entries(frPage)) {
+    if (typeof value !== "string") continue;
+    const tr = pageDict[key] ?? common[key];
+    if (typeof tr === "string" && !/<[a-zA-Z]/.test(tr)) fromPage.set(value, decode(tr));
+  }
+  for (const key of ["title", "description"]) {
+    const fr = frPage._meta && frPage._meta[key];
+    const tr = pageDict._meta && pageDict._meta[key];
+    if (fr && tr) fromPage.set(fr, tr);
+  }
+
+  const term = (t) => {
+    const tr = terms[t.toLowerCase()];
+    if (tr == null) return t;
+    return /^[A-ZÀ-Ý][a-zà-ÿ]/.test(t) ? tr.charAt(0).toUpperCase() + tr.slice(1) : tr;
+  };
+  const localizeUrl = (u) => {
+    if (!u.startsWith(ORIGIN + "/") || /#(person|website)$/.test(u)) return u;
+    const rest = u.slice(ORIGIN.length + 1);
+    if (rest !== "" && !rest.startsWith("#") && !rest.startsWith("pages/")) return u; // assets…
+    return `${ORIGIN}/${lang}/${rest}`;
+  };
+
+  const walk = (node, key, fixed) => {
+    if (Array.isArray(node)) return node.map((v) => walk(v, key, fixed));
+    if (node && typeof node === "object") {
+      const isFixed = fixed || LD_FIXED_NODES.has(node["@type"]);
+      const out = {};
+      for (const [k, v] of Object.entries(node)) out[k] = walk(v, k, isFixed);
+      return out;
+    }
+    if (typeof node !== "string") return node;
+    if (key === "inLanguage") return cfg.htmlLang;
+    if (node.startsWith("http")) return fixed ? node : localizeUrl(node);
+    if (key === "keywords") return node.split(",").map((t) => term(t.trim())).join(", ");
+    if (LD_TEXT.has(key)) {
+      const tr = fromPage.get(node) ?? strings[node];
+      if (tr == null) warnings.push(`${lang}/${page}: JSON-LD « ${key} » sans traduction : ${node.slice(0, 70)}`);
+      return tr ?? node;
+    }
+    if (LD_NAME.has(key)) return fromPage.get(node) ?? strings[node] ?? term(node);
+    return node;
+  };
+
+  const json = JSON.stringify(walk(JSON.parse(m[2]), null, false), null, 2).replace(/</g, "\\u003c");
+  const indented = json.split("\n").map((l) => "  " + l).join("\n");
+  return src.replace(re, (_, a, _b, c) => `${a}\n${indented}\n  ${c}`);
+}
+
 function build(page, lang, dict) {
   const cfg = LANGS[lang];
   const pageDict = (dict.pages || {})[`/${page}`] || {};
@@ -116,6 +189,7 @@ function build(page, lang, dict) {
   };
 
   let src = readFileSync(join(ROOT, page), "utf8");
+  src = translateJsonLd(src, page, lang, dict, french.pages[`/${page}`]);
   src = translateBody(src, t, `${lang}/${page}`);
 
   // <head> — mêmes règles que applyHead() dans i18n.js.
@@ -131,6 +205,17 @@ function build(page, lang, dict) {
     src = setMeta(src, "name", "twitter:description", meta.description, page);
   } else warnings.push(`${lang}/${page}: _meta.description manquant`);
   src = setMeta(src, "property", "og:locale", cfg.ogLocale, page);
+
+  // Mots-clés et texte alternatif de l'image : mêmes tables que le JSON-LD.
+  const ld = dict.jsonld || {};
+  src = src.replace(/(<meta\s+name="keywords"\s+content=")([^"]*)(")/, (_, a, list, b) =>
+    a + escAttr(decode(list).split(",").map((k) => {
+      const k2 = k.trim();
+      const tr = (ld.terms || {})[k2.toLowerCase()];
+      return tr == null ? k2 : /^[A-ZÀ-Ý][a-zà-ÿ]/.test(k2) ? tr.charAt(0).toUpperCase() + tr.slice(1) : tr;
+    }).join(", ")) + b);
+  src = src.replace(/(<meta\s+property="og:image:alt"\s+content=")([^"]*)(")/, (_, a, alt, b) =>
+    a + escAttr((ld.strings || {})[decode(alt)] ?? decode(alt)) + b);
   src = src.replace(/<html lang="[^"]*"/, `<html lang="${cfg.htmlLang}"`);
 
   // URL propre à la langue.
