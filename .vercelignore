@@ -1,0 +1,14 @@
+# Fichiers du repo qui ne doivent pas être servis par Vercel.
+# Ils restent dans git ; ils sont seulement exclus du déploiement.
+
+# Consignes et réglages de travail (Claude Code, mémoire Obsidian)
+CLAUDE.md
+.claude/
+
+# Outils de développement (build i18n, émission de clés)
+tools/
+
+# Documentation interne et fichiers de sauvegarde
+README.md
+assets/previews/README.md
+*.bak
