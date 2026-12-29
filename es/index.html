@@ -41,7 +41,7 @@
   <meta name="twitter:image" content="https://jaime-vm.com/assets/img/avatar.jpg" />
 
   <link rel="stylesheet" href="/assets/css/reset.css" />
-  <link rel="stylesheet" href="/assets/css/styles.css?v=84" />
+  <link rel="stylesheet" href="/assets/css/styles.css?v=86" />
 
   <script type="application/ld+json">
   {
@@ -178,8 +178,13 @@
     <div class="page-with-preview">
     <div class="col enter">
       <div class="header-row">
-        <a class="brand" href="https://www.linkedin.com/in/jaimevillegasmaira/" target="_blank" rel="noopener" aria-label="Mi perfil de LinkedIn (nueva pestaña)" data-i18n-attr="aria-label:brand.linkedin">
-          <img src="/assets/img/avatar.jpg" alt="Jaime Villegas Maira" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'JVM'}))" />
+        <a class="brand brand--home" href="https://www.linkedin.com/in/jaimevillegasmaira/" target="_blank" rel="noopener" aria-label="Mi perfil de LinkedIn (nueva pestaña)" data-i18n-attr="aria-label:brand.linkedin">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/avatar.jpg" />
+            <source media="(min-width: 1080px)" type="image/avif" srcset="/assets/img/avatar-flip-256.avif" />
+            <source type="image/avif" srcset="/assets/img/avatar-flip.avif" />
+            <img src="/assets/img/avatar-flip.gif" alt="Jaime Villegas Maira" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'JVM'}))" />
+          </picture>
         </a>
         <div class="intro">
           <h1>Jaime Villegas Maira</h1>

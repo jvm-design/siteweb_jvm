@@ -149,7 +149,7 @@
   </script>
 
   <link rel="stylesheet" href="/assets/css/reset.css" />
-  <link rel="stylesheet" href="/assets/css/styles.css?v=84" />
+  <link rel="stylesheet" href="/assets/css/styles.css?v=86" />
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -158,7 +158,11 @@
     <div class="col enter">
       <div class="header-row">
         <a class="brand" href="../index.html" aria-label="Home" data-i18n-attr="aria-label:brand.home">
-          <img src="/assets/img/avatar.jpg" alt="Jaime Villegas Maira" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'JVM'}))" />
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/avatar.jpg" />
+            <source type="image/avif" srcset="/assets/img/avatar-flip.avif" />
+            <img src="/assets/img/avatar-flip.gif" alt="Jaime Villegas Maira" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'JVM'}))" />
+          </picture>
         </a>
         <div class="intro">
           <h1 class="page-title" data-i18n="about.title">About</h1>

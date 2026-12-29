@@ -208,12 +208,20 @@ body {
 }
 .brand:hover,
 .brand:focus-visible { opacity: 1; }
+.brand picture { display: block; width: 100%; height: 100%; }
 .brand img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 25%;
   display: block;
+}
+
+/* Accueil, bureau : assez grand pour lire le verso du portrait animé.
+   Sous 1080 px le header est collant : l'avatar garde sa taille compacte. */
+@media (min-width: 1080px) {
+  .brand--home { width: 6rem; height: 6rem; opacity: 1; }
+  .header-row:has(.brand--home) { gap: 1.5rem; }
 }
 
 .header-row {
