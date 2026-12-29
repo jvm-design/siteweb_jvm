@@ -18,6 +18,7 @@
   --text: #0a0a0b;
   --muted: #a1a1aa;
   --muted-2: #52525b;
+  --muted-text: #6b6b74; /* descriptions des listes de projets : AA, 5:1 */
   --rule: #e4e4e7;
   --accent: #0a0a0b;
 
@@ -63,6 +64,7 @@
     --text: #f4f4f5;
     --muted: #71717a;
     --muted-2: #a1a1aa;
+    --muted-text: #8a8a94;
     --rule: #1f1f22;
     --accent: #f4f4f5;
   }
@@ -395,12 +397,6 @@ body {
   z-index: 1;
 }
 
-.list-item.is-engagement {
-  margin-top: 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--rule);
-}
-
 .list-item a {
   display: flex;
   flex-direction: column;
@@ -428,7 +424,7 @@ body {
 
 .list-item .meta {
   font-size: 0.875rem;
-  color: var(--muted);
+  color: var(--muted-text);
   line-height: var(--lh-snug);
 }
 
@@ -489,7 +485,7 @@ body {
 .list.craft .row-content .meta {
   grid-area: meta;
   font-size: 0.8125rem;
-  color: var(--muted);
+  color: var(--muted-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -498,7 +494,7 @@ body {
 .list.craft .row-year {
   grid-area: year;
   font-size: 0.8125rem;
-  color: var(--muted);
+  color: var(--muted-text);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
   align-self: baseline;

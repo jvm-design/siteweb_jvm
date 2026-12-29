@@ -45,7 +45,6 @@ Si deux extensions cohabitent pour le même rôle, la première de la liste gagn
 | `merim`         | Merim Groupe    |
 | `tdc`           | The Design Crew |
 | `eximion`       | Eximion         |
-| `frenchproduit` | FrenchProduit   |
 
 Les slugs `eximion` et `restoapp` sont partagés entre projet et catégorie : `tile.<ext>` sert pour la carte work.html, `home.<ext>` sert pour le hover accueil.
 
