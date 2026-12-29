@@ -65,6 +65,9 @@ Product Manager hands-on : je pars de l'utilisateur et je relie ses besoins au b
 
 ## Side projects
 
+- [Plume](https://jaime-vm.com/pages/work/plume.html) (2026) : coach d'écriture en français pour Mac, avec un clavier iPhone. Swift, API Claude.
+- [One More](https://jaime-vm.com/pages/work/one-more.html) (2026) : app iPhone d'entraînement : séance du jour et chrono par format. SwiftUI.
+- [Vue du siège — H Arena](https://jaime-vm.com/pages/work/h-arena.html) (2026) : prototype 3D de billetterie, vue depuis le siège avant l'achat. Three.js. Prototype personnel, non officiel.
 - [Tie Break](https://jaime-vm.com/pages/work/tie-break.html) (2023) : app iOS padel.
 
 ## Engagement communauté

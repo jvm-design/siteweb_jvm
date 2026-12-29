@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+  <meta charset="utf-8" />
+  <script>(function(){try{var l=localStorage.getItem("jvm-lang");if(l&&/^(fr|en|es)$/.test(l)){document.documentElement.lang=l==="fr"?"fr-FR":l;document.documentElement.setAttribute("data-lang",l);}}catch(e){}})();</script>
+  <script>(function(){var h=document.documentElement;var ok=function(){h.classList.add("motion-ok");};if(document.prerendering){document.addEventListener("prerenderingchange",ok,{once:true});}else if(document.visibilityState==="visible"){ok();}else{document.addEventListener("visibilitychange",function f(){if(document.visibilityState==="visible"){document.removeEventListener("visibilitychange",f);ok();}});}})();</script>
+  <noscript><style>.enter > *,.enter .list > .list-item,.enter .header-row .brand,.case-study .case-bar,.case-study .case-meta,.case-study .case-thumbs,.case-study .case-stage,.site-footer{opacity:1!important;filter:none!important;transform:none!important;animation:none!important}</style></noscript>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <style>html,body{background-color:#fafafa}@media (prefers-color-scheme:dark){html,body{background-color:#0b0b0c}}</style>
+  <title>Vue du siège — H Arena · Side project · 2026 — Jaime Villegas Maira</title>
+  <meta name="description" content="Étude de cas : Vue du siège — prototype 3D de billetterie pour la H Arena de Nantes. Side project : voir sa vue avant de payer sa place." />
+  <meta name="author" content="Jaime Villegas Maira" />
+  <meta name="keywords" content="Vue du siège, H Arena, billetterie, 3D, Three.js, Nantes, prototype, side project" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://jaime-vm.com/pages/work/h-arena.html" />
+  <link rel="alternate" hreflang="fr" href="https://jaime-vm.com/pages/work/h-arena.html" />
+  <link rel="alternate" hreflang="en" href="https://jaime-vm.com/en/pages/work/h-arena.html" />
+  <link rel="alternate" hreflang="es" href="https://jaime-vm.com/es/pages/work/h-arena.html" />
+  <link rel="alternate" hreflang="x-default" href="https://jaime-vm.com/pages/work/h-arena.html" />
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Jaime Villegas Maira" />
+  <meta property="og:url" content="https://jaime-vm.com/pages/work/h-arena.html" />
+  <meta property="og:title" content="Vue du siège — H Arena · Side project · 2026" />
+  <meta property="og:description" content="Étude de cas : Vue du siège — prototype 3D de billetterie pour la H Arena de Nantes. Side project : voir sa vue avant de payer sa place." />
+  <meta property="og:image" content="https://jaime-vm.com/assets/img/avatar.jpg" />
+  <meta property="og:image:alt" content="Portrait de Jaime Villegas Maira" />
+  <meta property="og:image:width" content="637" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="article:author" content="Jaime Villegas Maira" />
+  <meta property="article:published_time" content="2026-12-04" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Vue du siège — H Arena · Side project · 2026" />
+  <meta name="twitter:description" content="Étude de cas : Vue du siège — prototype 3D de billetterie pour la H Arena de Nantes. Side project : voir sa vue avant de payer sa place." />
+  <meta name="twitter:image" content="https://jaime-vm.com/assets/img/avatar.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": "https://jaime-vm.com/pages/work/h-arena.html#work",
+        "name": "Vue du siège — H Arena",
+        "headline": "Voir sa vue avant de payer sa place.",
+        "url": "https://jaime-vm.com/pages/work/h-arena.html",
+        "description": "Étude de cas : Vue du siège — prototype 3D de billetterie pour la H Arena de Nantes. Side project : voir sa vue avant de payer sa place.",
+        "inLanguage": "fr-FR",
+        "datePublished": "2026-12-04",
+        "image": "https://jaime-vm.com/assets/img/avatar.jpg",
+        "creator": { "@id": "https://jaime-vm.com/#person" },
+        "author": { "@id": "https://jaime-vm.com/#person" },
+        "publisher": { "@type": "Organization", "name": "Side project" },
+        "isPartOf": { "@id": "https://jaime-vm.com/pages/work.html#collectionpage" },
+        "about": ["Billetterie", "3D", "Three.js", "Side project"],
+        "keywords": "Vue du siège, H Arena, billetterie, 3D, Three.js, Nantes, prototype, side project"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://jaime-vm.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Projets", "item": "https://jaime-vm.com/pages/work.html" },
+          { "@type": "ListItem", "position": 3, "name": "Vue du siège — H Arena", "item": "https://jaime-vm.com/pages/work/h-arena.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="../../assets/css/reset.css" />
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=82" />
+  <style>
+    .case-thumbs > li .thumb-frame,
+    .case-stage .stage-frame { aspect-ratio: 16 / 10; }
+    /* Tablet : la frame suit la hauteur de colonne, on garde l'image entière. */
+    @media (min-width: 768px) and (max-width: 1080px) {
+      .case-stage .stage-media { object-fit: contain; background: #000; }
+    }
+  </style>
+</head>
+<body class="case-study" data-slug="h-arena">
+  <a class="skip-link" href="#case" data-i18n="skip">Aller au contenu</a>
+
+  <header class="case-bar" role="banner">
+    <div class="case-bar__back">
+      <a href="../work.html" data-i18n="case.back">← Projets</a>
+    </div>
+    <div class="case-bar__next">
+      <a href="tie-break.html">
+        <span class="case-bar__next-name">Tie Break</span>
+      </a>
+    </div>
+  </header>
+
+  <article class="case" id="case">
+    <div class="case-grid" data-detail-grid>
+
+      <!-- Meta : sticky bottom-left, the editorial spine -->
+      <aside class="case-meta">
+        <div class="case-meta-inner">
+          <h1 class="case-title" data-i18n="ha.title">Vue du siège — H Arena</h1>
+          <p class="case-meta__sub">Side project · 2026</p>
+          <p class="case-desc case-desc--lead" data-i18n="ha.lead">Voir sa vue avant de payer sa place.</p>
+          <p class="case-desc" data-i18n="ha.desc1">Side project — un prototype 3D d'achat de billets pour la H Arena de Nantes. On choisit une place, la caméra s'y rend, la vue et le prix s'affichent. On compare, puis on ajoute à sa sélection.</p>
+          <p class="case-desc" data-i18n="ha.desc2">Produit, design et construction, avec Claude. Three.js, un jour. Prototype personnel, sans lien avec la billetterie officielle.</p>
+          <button class="case-cta case-cta--toggle" type="button" data-detail-toggle aria-expanded="false" aria-controls="case-detail">
+            <span class="case-cta__label" data-cta-state="closed" data-i18n="case.cta.more">Plus d'information →</span>
+            <span class="case-cta__label" data-cta-state="open" data-i18n="case.cta.back">← Revenir à la galerie</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Thumbs : narrow scrolling spine -->
+      <ol class="case-thumbs" role="list">
+        <li>
+          <span class="thumb-num">01 / 04</span>
+          <div class="thumb-frame" data-media="pending"></div>
+          <figcaption data-i18n="ha.thumb1">La vue — de la salle entière au siège choisi.</figcaption>
+        </li>
+        <li>
+          <span class="thumb-num">02 / 04</span>
+          <div class="thumb-frame" data-media="pending"></div>
+          <figcaption data-i18n="ha.thumb2">Changer de place — un clic, une autre vue.</figcaption>
+        </li>
+        <li>
+          <span class="thumb-num">03 / 04</span>
+          <div class="thumb-frame" data-media="pending"></div>
+          <figcaption data-i18n="ha.thumb3">Le prix — à côté de la vue, tout de suite.</figcaption>
+        </li>
+        <li>
+          <span class="thumb-num">04 / 04</span>
+          <div class="thumb-frame" data-media="pending"></div>
+          <figcaption data-i18n="ha.thumb4">Une maquette — handball, concert, spectacle.</figcaption>
+        </li>
+      </ol>
+
+      <!-- Stage : sticky right, the revealed object -->
+      <section class="case-stage" aria-label="Galerie" data-i18n-attr="aria-label:case.gallery">
+        <div class="stage-frame" data-media="pending" data-stage>
+          <img class="stage-media stage-img" alt="" />
+          <video class="stage-media stage-video" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <span class="stage-counter" aria-hidden="true">01 / 04</span>
+        </div>
+      </section>
+
+      <!-- Detail panel : revealed in-place from sidebar CTA -->
+      <aside class="case-detail" id="case-detail" data-detail-panel aria-hidden="true" inert>
+        <div class="case-detail__scroll" data-detail-scroll>
+          <div class="case-detail__inner">
+
+            <section class="case-detail__section" aria-labelledby="detail-role">
+              <p class="case-detail__kicker" data-i18n="ha.rk">Mon rôle</p>
+              <h2 id="detail-role" data-i18n="ha.rh">Tester une idée en un jour</h2>
+              <p class="case-detail__lead" data-i18n="ha.rl">Le sujet n'est pas la 3D, mais le doute au moment de payer : « est-ce que je vais bien voir ? »</p>
+              <p data-i18n="ha.rp">J'ai construit ce prototype dans l'élan d'un atelier Claude avec FrenchProduit. L'IA ne remplace pas le travail produit : elle réduit le coût d'une idée testée.</p>
+              <p class="case-detail__caveat" data-i18n="ha.rc">Ce que ce prototype n'est pas : une billetterie. Aucune place n'y est vendue.</p>
+            </section>
+
+            <section class="case-detail__section" aria-labelledby="detail-decisions">
+              <p class="case-detail__kicker" data-i18n="ha.dk">Trois décisions</p>
+              <h2 id="detail-decisions" data-i18n="ha.dh">Les arbitrages qui ont façonné le prototype</h2>
+              <ol class="case-decisions" role="list">
+                <li>
+                  <span class="case-decisions__index">01</span>
+                  <h3 data-i18n="ha.d1h">Partir du doute, pas de la technologie</h3>
+                  <p data-i18n="ha.d1p">Hypothèse : montrer la vue réduit les abandons et aide à choisir une meilleure place. Elle reste à mesurer, en conditions réelles.</p>
+                </li>
+                <li>
+                  <span class="case-decisions__index">02</span>
+                  <h3 data-i18n="ha.d2h">Respecter la salle à la lettre</h3>
+                  <p data-i18n="ha.d2p">Une vue approximative ne rassure personne. Les 29 blocs suivent le plan officiel ; hauteurs, toit et matériaux sont recalés sur des photos.</p>
+                </li>
+                <li>
+                  <span class="case-decisions__index">03</span>
+                  <h3 data-i18n="ha.d3h">Garder le prix à côté de la vue</h3>
+                  <p data-i18n="ha.d3p">Le choix d'une place est un compromis entre les deux. Une seule fiche les réunit et permet de glisser d'un siège au voisin.</p>
+                </li>
+              </ol>
+            </section>
+
+            <section class="case-detail__section" aria-labelledby="detail-impact">
+              <p class="case-detail__kicker" data-i18n="ha.ik">État</p>
+              <h2 id="detail-impact" data-i18n="ha.ih">Où en est le projet</h2>
+              <ul class="case-detail__impact" role="list">
+                <li data-i18n="ha.i1">Prototype interactif : choix de la place, vue, prix, sélection.</li>
+                <li data-i18n="ha.i2">Trois configurations de salle, pour montrer que la maquette se réutilise.</li>
+                <li data-i18n="ha.i3">Piste suivante : des vues plus réalistes, à partir de photos et d'Unreal Engine.</li>
+              </ul>
+            </section>
+
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </article>
+
+  <script src="../../assets/js/i18n.js?v=8"></script>
+  <script src="../../assets/js/main.js?v=55"></script>
+</body>
+</html>

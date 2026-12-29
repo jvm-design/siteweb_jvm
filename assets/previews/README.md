@@ -32,6 +32,9 @@ Si deux extensions cohabitent pour le même rôle, la première de la liste gagn
 | `tdc-heetch`          | TDC · Heetch                 |
 | `tdc-passculture`     | TDC · Pass Culture           |
 | `tie-break`           | Tie Break                    |
+| `plume`               | Plume                        |
+| `one-more`            | One More                     |
+| `h-arena`             | Vue du siège — H Arena       |
 
 ### Catégories (hover sur l'accueil)
 

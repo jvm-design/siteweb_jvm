@@ -829,6 +829,22 @@ body.no-scroll { overflow: hidden; }
   transition: color 0.3s var(--ease);
 }
 
+/* ——— Side projects (accueil + page Projets) ——— */
+.side-projects {
+  display: flex;
+  flex-direction: column;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+.side-projects[hidden] { display: none; }
+.side-projects__title { font-size: 1rem; font-weight: 500; margin: 0; }
+.side-projects__intro {
+  margin: 0.25rem 0 1.25rem;
+  font-size: 0.875rem;
+  line-height: var(--lh-snug);
+  color: var(--muted-2);
+}
+
 /* ——— Work filter ——— */
 .work-filter {
   display: flex;

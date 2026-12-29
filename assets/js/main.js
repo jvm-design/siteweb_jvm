@@ -1142,6 +1142,7 @@ const initExperienceFilter = () => {
   const countEl = filter?.querySelector(".work-filter-count");
   const dismissEl = filter?.querySelector(".work-filter-dismiss");
   const emptyEl = document.querySelector(".work-empty");
+  const sideEl = document.querySelector(".side-projects");
 
   const META = {
     tns: "Autoya — TNS",
@@ -1159,6 +1160,9 @@ const initExperienceFilter = () => {
       li.hidden = !match;
       if (match) visible++;
     });
+
+    // Une expérience filtrée ne concerne jamais les side projects.
+    if (sideEl) sideEl.hidden = Boolean(key && META[key]);
 
     if (key && META[key]) {
       if (labelEl) labelEl.textContent = META[key];

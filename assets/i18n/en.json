@@ -4,7 +4,7 @@
     "strings": {
       "Coordonnées de Jaime Villegas Maira, Product Manager à Nantes, ex-Chief Product Officer de TNS (The Next Stories).": "Contact details for Jaime Villegas Maira, Product Lead in Nantes, former Chief Product Officer at TNS (The Next Stories).",
       "Parcours de Jaime Villegas Maira : Product Manager, ex-Chief Product Officer de TNS (The Next Stories, éditeur d'Autoya), ex-Merim Groupe, ex-The Design Crew, freelance Eximion.": "Jaime Villegas Maira's path: Product Lead, former Chief Product Officer at TNS (The Next Stories, maker of Autoya), ex-Merim Groupe, ex-The Design Crew, freelance at Eximion.",
-      "Portfolio de Jaime Villegas Maira : Autoya, Merim Groupe, The Design Crew (Pass Culture, Heetch, Vendredi), Eximion, RestoApp, Tie Break.": "Jaime Villegas Maira's portfolio: Autoya, Merim Groupe, The Design Crew (Pass Culture, Heetch, Vendredi), Eximion, RestoApp, Tie Break.",
+      "Portfolio de Jaime Villegas Maira : Autoya, Merim Groupe, The Design Crew (Pass Culture, Heetch, Vendredi), Eximion, RestoApp, Plume, One More, H Arena, Tie Break.": "Jaime Villegas Maira's portfolio: Autoya, Merim Groupe, The Design Crew (Pass Culture, Heetch, Vendredi), Eximion, RestoApp, Plume, One More, H Arena, Tie Break.",
       "Portfolio de Jaime Villegas Maira — Product Manager à Nantes.": "Portfolio of Jaime Villegas Maira — Product Lead in Nantes.",
       "Product Manager": "Product Lead",
       "Product Manager hands-on, ex-Chief Product Officer de TNS (The Next Stories, éditeur d'Autoya — SaaS automotive B2B/B2C, 2025–2026). 12+ ans d'expérience, dont 8 en finance et contrôle de gestion (jusqu'à DAF) avant le produit. Disponible pour un poste de Product Manager.": "Hands-on Product Lead, former Chief Product Officer at TNS (The Next Stories, maker of Autoya — B2B/B2C automotive SaaS, 2025–2026). 12+ years of experience, including 8 in finance and financial control (up to CFO) before product. Available for a Product Manager role.",
@@ -24,7 +24,8 @@
       "Portrait de Jaime Villegas Maira": "Portrait of Jaime Villegas Maira",
       "Merim — Module Caisse": "Merim — Checkout module",
       "Merim — Module Reporting": "Merim — Reporting module",
-      "Merim — Module Drive-thru": "Merim — Drive-thru module"
+      "Merim — Module Drive-thru": "Merim — Drive-thru module",
+      "Vue du siège — H Arena": "View from your seat — H Arena"
     },
     "terms": {
       "agence": "agency",
@@ -52,7 +53,14 @@
       "ux jeunes": "UX for young people",
       "ux restaurant": "restaurant UX",
       "ux terrain": "field UX",
-      "workflows ia": "AI workflows"
+      "workflows ia": "AI workflows",
+      "écriture": "writing",
+      "correction": "proofreading",
+      "clavier iphone": "iPhone keyboard",
+      "billetterie": "ticketing",
+      "mobilité": "mobility",
+      "vue du siège": "view from your seat",
+      "prototype": "prototype"
     }
   },
   "common": {
@@ -109,7 +117,13 @@
       "item.merim.meta": "2023–2024 · Product Manager & Product Designer · Food tech / Restaurants",
       "item.tdc.meta": "2023 · Product Designer (agency) · Culture, HR, Mobility",
       "item.eximion.meta": "2022–2023 · Product Designer (freelance) · Crypto / FinTech",
-      "item.frenchproduit.meta": "2025–present · Volunteer / Speaker · Product community"
+      "item.frenchproduit.meta": "2025–present · Volunteer / Speaker · Product community",
+      "side.intro": "What I build end to end, to test an idea.",
+      "ha.title": "View from your seat — H Arena",
+      "item.plume.meta": "2026 · French writing coach · Mac and iPhone",
+      "item.one-more.meta": "2026 · Workout and timer · iPhone app",
+      "item.h-arena.meta": "2026 · See your seat before you buy it · 3D prototype",
+      "item.tie-break.meta": "2023 · Padel, with the score on your wrist · iOS app concept"
     },
     "/pages/about.html": {
       "_meta": {
@@ -153,7 +167,7 @@
     "/pages/work.html": {
       "_meta": {
         "title": "Work — Jaime Villegas Maira (Autoya, Merim, Heetch, Pass Culture…)",
-        "description": "Jaime Villegas Maira's portfolio, Product Lead: Autoya (TNS — The Next Stories, automotive SaaS), Merim Groupe (design system, POS, BI, drive-thru), The Design Crew (Pass Culture, Heetch, Vendredi), Eximion, RestoApp, Tie Break."
+        "description": "Jaime Villegas Maira's portfolio, Product Lead: Autoya (TNS — The Next Stories, automotive SaaS), Merim Groupe (design system, POS, BI, drive-thru), The Design Crew (Pass Culture, Heetch, Vendredi), Eximion, RestoApp, Plume, One More, H Arena, Tie Break."
       },
       "work.title": "Work",
       "work.filter.all": "All projects →",
@@ -198,7 +212,18 @@
       "work.stub.tdc-vendredi": "Make CSR live month to month, not in a dropdown. UX redesign of employee CSR engagement, on assignment at The Design Crew. <a href=\"work/tdc-vendredi.html\">Read the case study →</a>",
       "work.stub.tdc-heetch": "Bring scooters into Heetch without rewriting habits. Micro-mobility integration into the urban mobility app, on assignment at The Design Crew. <a href=\"work/tdc-heetch.html\">Read the case study →</a>",
       "work.stub.tdc-passculture": "Keep 15–17 year-olds once the credit runs out. Post-credit retention for Pass Culture's young users, on assignment at The Design Crew. <a href=\"work/tdc-passculture.html\">Read the case study →</a>",
-      "work.stub.tie-break": "The padel app that lives in the moment, not in your pocket. iOS side project focused on the action during the match rather than a post-game recap. <a href=\"work/tie-break.html\">Read the case study →</a>"
+      "work.stub.tie-break": "The padel app that lives in the moment, not in your pocket. iOS side project focused on the action during the match rather than a post-game recap. <a href=\"work/tie-break.html\">Read the case study →</a>",
+      "side.intro": "What I build end to end, to test an idea.",
+      "ha.title": "View from your seat — H Arena",
+      "work.meta.plume": "Side project · Writing, Mac and iPhone",
+      "work.pmeta.plume": "Side project · Writing, Mac and iPhone · 2026",
+      "work.stub.plume": "My French, proofread right where I write, without switching apps. <a href=\"work/plume.html\">Read the case study →</a>",
+      "work.meta.one-more": "Side project · iOS training app",
+      "work.pmeta.one-more": "Side project · iOS training app · 2026",
+      "work.stub.one-more": "The whole session in one app, from warm-up to last round. <a href=\"work/one-more.html\">Read the case study →</a>",
+      "work.meta.h-arena": "Side project · 3D ticketing",
+      "work.pmeta.h-arena": "Side project · 3D ticketing · 2026",
+      "work.stub.h-arena": "See your view before paying for your seat. <a href=\"work/h-arena.html\">Read the case study →</a>"
     },
     "/pages/work/autoya-mobile.html": {
       "_meta": {
@@ -654,6 +679,101 @@
       "tb.imp.li2": "A complete brand identity: logo, clay-court + ball-yellow palette, visual tone — a reusable base for product expansion.",
       "tb.imp.li3": "Smartwatch integration (iOS & Android wearables) framed as a core axis — immediate differentiation vs competitors.",
       "tb.imp.li4": "A French padel market case study: a quantified opportunity (995 → 2,000 courts), three personas addressed, a documented growth mechanic."
+    },
+    "/pages/work/plume.html": {
+      "_meta": {
+        "title": "Plume · Side project · 2026 — Jaime Villegas Maira",
+        "description": "Case study: Plume — a French writing coach for Mac and iPhone. Side project: one mistake, one rule, one click."
+      },
+      "pl.lead": "My French, proofread right where I write, without switching apps.",
+      "pl.desc1": "Side project — a French writing coach for Mac, with a keyboard for iPhone. A line appears under the mistake, the rule on hover, the fix on click. On a selected passage, Plume offers four rewrites: friendly, natural, warm, formal.",
+      "pl.desc2": "Product, design and build, with Claude. Native Swift. Visuals taken from the presentation film.",
+      "pl.thumb1": "Correction — the right word and the rule, under the mistake.",
+      "pl.thumb2": "Rewriting — four registers for the same passage.",
+      "pl.thumb3": "iPhone — the same proofreading, in the keyboard.",
+      "pl.thumb4": "Identity — a quill drawn as a single outline.",
+      "pl.rh": "From the need to the installed app",
+      "pl.rl": "I was paying for a proofreading subscription. I built the tool that replaces it, with a first version in two days.",
+      "pl.rp": "A spell checker gives you the right word. I also wanted to understand the rule, so I'd repeat the mistake a little less often, without pasting my text into another tool.",
+      "pl.rc": "What Plume is not: a distributed product. It's a personal tool, for French only.",
+      "pl.dh": "The trade-offs that shaped Plume",
+      "pl.d1h": "Never a word changed without a click",
+      "pl.d1p": "Autocorrect is faster, but it decides for me and teaches nothing. Plume flags, explains, then waits.",
+      "pl.d2h": "Read the minimum",
+      "pl.d2p": "Plume only reads the field I'm writing in, in the apps I've allowed, and only sends the AI the passage to proofread. Never passwords, terminals or received messages.",
+      "pl.d3h": "Measure quality, don't guess it",
+      "pl.d3p": "A rewrite can be elegant and still betray the message. The same set of test sentences compares models and prompts before each change.",
+      "pl.i1": "On Mac: correction and rewriting in the apps I write in every day.",
+      "pl.i2": "On iPhone: a keyboard that proofreads and rewrites, still being refined.",
+      "pl.i3": "In progress: a short lesson, built from my recent mistakes.",
+      "pl.rk": "My role",
+      "pl.dk": "Three decisions",
+      "pl.ik": "Status",
+      "pl.ih": "Where the project stands"
+    },
+    "/pages/work/one-more.html": {
+      "_meta": {
+        "title": "One More · Side project · 2026 — Jaime Villegas Maira",
+        "description": "Case study: One More — iPhone training app. Side project: the full session, from warm-up to last round, based on place and equipment."
+      },
+      "om.lead": "The whole session in one app, from warm-up to last round.",
+      "om.desc1": "Side project — an iPhone app that suggests the day's session: warm-up, skill and two WODs, based on where I am and the equipment I have. The timer follows the logic of each format and counts rounds with a single tap.",
+      "om.desc2": "Product, design and build, with Claude. Native SwiftUI, data kept on the device.",
+      "om.thumb1": "Today's session — four blocks, one duration, one button.",
+      "om.thumb2": "Field — a different session, without the barbell.",
+      "om.thumb3": "Timer — time, rounds, nothing else.",
+      "om.thumb4": "Equipment — the library adapts to what I have.",
+      "om.rh": "Designing for effort",
+      "om.rl": "I train at home and on the field next door. I wanted a single app instead of a separate timer, list and videos.",
+      "om.rp": "Mid-effort, you don't read an interface: you glimpse it from a distance, with sweaty hands. The whole timer screen starts from there.",
+      "om.rc": "What One More is not: a commercial app or a coach. It's not on the App Store.",
+      "om.dh": "The trade-offs that shaped One More",
+      "om.d1h": "One round, one deliberate tap",
+      "om.d1p": "Counting rounds from motion was tempting, but one miscount ruins trust. The top of the screen becomes one large button, and a mistake can be undone.",
+      "om.d2h": "One color, one meaning",
+      "om.d2p": "Orange means effort in progress, nothing else. The rest of the interface does without it, so the signal stays clear.",
+      "om.d3h": "Remove a button rather than tidy it away",
+      "om.d3p": "The icon to switch sessions wasn't understood. The suggestions became a deck of cards you push aside; the edges of the neighboring cards are enough to show it.",
+      "om.i1": "Installed on my iPhone: 101 movements and 26 block templates.",
+      "om.i2": "A dedicated timer for each format: AMRAP, EMOM, intervals, strength.",
+      "om.i3": "Still to do: the test of real sessions, mobility flows, progress tracking.",
+      "om.rk": "My role",
+      "om.dk": "Three decisions",
+      "om.ik": "Status",
+      "om.ih": "Where the project stands",
+      "ha.title": "View from your seat — H Arena"
+    },
+    "/pages/work/h-arena.html": {
+      "_meta": {
+        "title": "View from your seat — H Arena · Side project · 2026 — Jaime Villegas Maira",
+        "description": "Case study: View from your seat — a 3D ticketing prototype for the H Arena in Nantes. Side project: see your view before paying for your seat."
+      },
+      "ha.lead": "See your view before paying for your seat.",
+      "ha.desc1": "Side project — a 3D ticket-buying prototype for the H Arena in Nantes. Pick a seat, the camera flies there, the view and the price appear. Compare, then add it to your selection.",
+      "ha.desc2": "Product, design and build, with Claude. Three.js, one day. Personal prototype, not connected to the official ticketing service.",
+      "ha.thumb1": "The view — from the whole arena to the chosen seat.",
+      "ha.thumb2": "Change seats — one click, another view.",
+      "ha.thumb3": "The price — next to the view, right away.",
+      "ha.thumb4": "One model — handball, concert, show.",
+      "ha.rh": "Testing an idea in a day",
+      "ha.rl": "The point isn't 3D, it's the doubt at checkout: “will I get a good view?”",
+      "ha.rp": "I built this prototype on the momentum of a Claude workshop with FrenchProduit. AI doesn't replace product work: it lowers the cost of testing an idea.",
+      "ha.rc": "What this prototype is not: a ticketing service. No seats are sold on it.",
+      "ha.dh": "The trade-offs that shaped the prototype",
+      "ha.d1h": "Start from the doubt, not the technology",
+      "ha.d1p": "Hypothesis: showing the view reduces drop-off and helps people choose a better seat. It has yet to be measured in real conditions.",
+      "ha.d2h": "Stay true to the arena",
+      "ha.d2p": "An approximate view reassures no one. The 29 blocks follow the official seating plan; heights, roof and materials are adjusted to photos.",
+      "ha.d3h": "Keep the price next to the view",
+      "ha.d3p": "Choosing a seat is a trade-off between the two. A single card brings them together and lets you move from one seat to the next.",
+      "ha.i1": "Interactive prototype: seat choice, view, price, selection.",
+      "ha.i2": "Three arena configurations, to show the model can be reused.",
+      "ha.i3": "Next avenue: more realistic views, using photos and Unreal Engine.",
+      "ha.rk": "My role",
+      "ha.dk": "Three decisions",
+      "ha.ik": "Status",
+      "ha.ih": "Where the project stands",
+      "ha.title": "View from your seat — H Arena"
     }
   }
 }
