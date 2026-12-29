@@ -830,20 +830,26 @@ body.no-scroll { overflow: hidden; }
 }
 
 /* ——— Side projects (accueil + page Projets) ——— */
+/* Même étiquette que .faq__kicker et .case-detail__kicker, en --muted-2 :
+   ce titre est seul à nommer la section, il doit rester lisible (AA). */
 .side-projects {
   display: flex;
   flex-direction: column;
-  padding-top: 2rem;
-  border-top: 1px solid var(--rule);
+  gap: 1rem;
+  margin-top: 1rem;
 }
 .side-projects[hidden] { display: none; }
-.side-projects__title { font-size: 1rem; font-weight: 500; margin: 0; }
-.side-projects__intro {
-  margin: 0.25rem 0 1.25rem;
-  font-size: 0.875rem;
-  line-height: var(--lh-snug);
+.side-projects__title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--muted-2);
 }
+/* Page Projets : aligné sur le bord des vignettes (padding des liens). */
+.side-projects:has(.list.craft) .side-projects__title { padding-left: 0.625rem; }
 
 /* ——— Work filter ——— */
 .work-filter {
