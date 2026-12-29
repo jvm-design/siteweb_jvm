@@ -37,9 +37,12 @@ const PREVIEWS_BASE = (() => {
   return "/assets/previews/";
 })();
 
+const PREVIEW_CACHE = "pv2";
 const resolvePreviewUrl = async (slug, role) => {
   if (!slug || !role) return null;
-  const cacheKey = `pv:${slug}/${role}`;
+  // Changer PREVIEW_CACHE quand un visuel change d'extension : sinon les
+  // onglets déjà ouverts gardent l'ancienne adresse toute la visite.
+  const cacheKey = `${PREVIEW_CACHE}:${slug}/${role}`;
   try {
     const cached = sessionStorage.getItem(cacheKey);
     if (cached === "NONE") return null;
