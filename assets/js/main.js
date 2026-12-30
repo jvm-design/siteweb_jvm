@@ -743,6 +743,9 @@ const _buildTouchPreview = (targets) => {
   const imgEl = preview.querySelector(".preview-img");
   const lottieEl = preview.querySelector(".preview-lottie");
   enableKenBurns(imgEl);
+  [videoEl, imgEl].forEach((m) => m.addEventListener("error", () => {
+    if (active && m.getAttribute("src")) preview.classList.add("is-fallback");
+  }));
 
   const VIDEO_RE = /\.(mp4|webm|mov|ogg|ogv)(\?|#|$)/i;
   const LOTTIE_RE = /\.(json|lottie)(\?|#|$)/i;
@@ -775,6 +778,8 @@ const _buildTouchPreview = (targets) => {
     preview.style.background = el.dataset.previewBg || "#111";
     labelEl.textContent = el.dataset.previewLabel || "";
     const src = el.dataset.previewSrc;
+    // Le nom ne sert que de repli : aucun visuel, ou visuel en erreur.
+    preview.classList.toggle("is-fallback", !src);
     if (src === activeSrc) return;
     activeSrc = src;
     clearMedia();
@@ -872,6 +877,9 @@ const _buildPreview = () => {
   const imgEl = preview.querySelector(".preview-img");
   const lottieEl = preview.querySelector(".preview-lottie");
   enableKenBurns(imgEl);
+  [videoEl, imgEl].forEach((m) => m.addEventListener("error", () => {
+    if (active && m.getAttribute("src")) preview.classList.add("is-fallback");
+  }));
 
   const OFFSET_X = 28, OFFSET_Y = -90;
   const STIFFNESS = 120, DAMPING = 14, MASS = 1;
@@ -953,6 +961,8 @@ const _buildPreview = () => {
       active = el;
       preview.style.background = el.dataset.previewBg || "#111";
       labelEl.textContent = el.dataset.previewLabel || "";
+      // Le nom ne sert que de repli : aucun visuel, ou visuel en erreur.
+      preview.classList.toggle("is-fallback", !el.dataset.previewSrc);
       preview.classList.add("show");
 
       if (anchored) {

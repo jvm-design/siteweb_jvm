@@ -749,9 +749,10 @@ body.no-scroll { overflow: hidden; }
   font-size: 1.35rem;
   letter-spacing: -0.01em;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
-  transition: opacity 0.25s var(--ease);
+  /* Caché pendant le chargement : sinon le nom clignote avant le visuel. */
+  opacity: 0;
 }
-.preview:has(.preview-media.active) .preview-label { opacity: 0; }
+.preview.is-fallback .preview-label { opacity: 1; }
 
 /* Mobile / touch — replaces the cursor-follow card with a fixed mini preview
    pinned at bottom-right. The finger drives the swap (drag over list items),
