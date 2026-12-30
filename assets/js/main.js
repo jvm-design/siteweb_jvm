@@ -865,42 +865,18 @@ const _buildPreview = () => {
   preview.className = anchored ? "preview anchored" : "preview cursor";
   preview.innerHTML = `
     <div class="preview-inner">
-      <video class="preview-media preview-video" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-      <img class="preview-media preview-img" alt="" />
-      <div class="preview-media preview-lottie" aria-hidden="true"></div>
       <span class="preview-label"></span>
     </div>
   `;
   (anchored ? previewZone : document.body).appendChild(preview);
   const labelEl = preview.querySelector(".preview-label");
-  const videoEl = preview.querySelector(".preview-video");
-  const imgEl = preview.querySelector(".preview-img");
-  const lottieEl = preview.querySelector(".preview-lottie");
-  enableKenBurns(imgEl);
-  [videoEl, imgEl].forEach((m) => m.addEventListener("error", () => {
-    if (active && m.getAttribute("src")) preview.classList.add("is-fallback");
-  }));
+  const innerEl = preview.querySelector(".preview-inner");
 
   const OFFSET_X = 28, OFFSET_Y = -90;
   const STIFFNESS = 120, DAMPING = 14, MASS = 1;
   const VIDEO_RE = /\.(mp4|webm|mov|ogg|ogv)(\?|#|$)/i;
   const LOTTIE_RE = /\.(json|lottie)(\?|#|$)/i;
 
-  let lottiePromise = null;
-  const loadLottieLib = () => {
-    if (window.lottie) return Promise.resolve(window.lottie);
-    if (lottiePromise) return lottiePromise;
-    lottiePromise = new Promise((resolve, reject) => {
-      const s = document.createElement("script");
-      s.src = "https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie_light.min.js";
-      s.onload = () => resolve(window.lottie);
-      s.onerror = reject;
-      document.head.appendChild(s);
-    });
-    return lottiePromise;
-  };
-  const lottieCache = new Map();
-  let lottieAnim = null;
   let tx = 0, ty = 0, targetX = 0, targetY = 0;
   let vx = 0, vy = 0, lastT = performance.now();
   let active = null;
@@ -944,15 +920,110 @@ const _buildPreview = () => {
     }, { passive: true });
   }
 
-  const clearMedia = () => {
-    videoEl.classList.remove("active");
-    imgEl.classList.remove("active");
-    lottieEl.classList.remove("active");
-    try { videoEl.pause(); } catch (_) {}
-    videoEl.removeAttribute("src"); videoEl.load();
-    imgEl.removeAttribute("src");
-    if (lottieAnim) { try { lottieAnim.stop(); } catch (_) {} }
+  /* Un visuel par projet, créé et décodé avant le survol : au passage du
+     curseur il ne reste qu'à le montrer. */
+  const pool = new Map();
+  const makeEntry = (el) => {
+    const src = el.dataset.previewSrc;
+    if (!src) return null;
+    if (pool.has(el)) return pool.get(el);
+    const entry = { ready: false, play() {}, stop() {} };
+    let node;
+    if (VIDEO_RE.test(src)) {
+      node = document.createElement("video");
+      node.className = "preview-media preview-video";
+      node.muted = true;
+      node.loop = true;
+      node.playsInline = true;
+      node.preload = "auto";
+      entry.play = () => {
+        try { node.currentTime = 0; } catch (_) {}
+        node.play().catch(() => {});
+      };
+      entry.stop = () => { try { node.pause(); } catch (_) {} };
+      entry.promise = new Promise((resolve, reject) => {
+        node.addEventListener("loadeddata", resolve, { once: true });
+        node.addEventListener("error", reject, { once: true });
+      });
+      node.src = src;
+    } else if (LOTTIE_RE.test(src)) {
+      node = document.createElement("div");
+      node.className = "preview-media preview-lottie";
+      let anim = null;
+      entry.play = () => { if (anim) anim.goToAndPlay(0, true); };
+      entry.stop = () => { if (anim) anim.pause(); };
+      entry.promise = Promise.all([loadLottieLib(), fetchLottieData(src)]).then(
+        ([lottie, data]) => new Promise((resolve) => {
+          anim = lottie.loadAnimation({
+            container: node,
+            renderer: "svg",
+            loop: true,
+            autoplay: false,
+            animationData: data,
+            rendererSettings: { preserveAspectRatio: "xMidYMid slice" },
+          });
+          if (anim.isLoaded) resolve();
+          else anim.addEventListener("DOMLoaded", resolve);
+        })
+      );
+    } else {
+      node = document.createElement("img");
+      node.className = "preview-media preview-img";
+      node.alt = "";
+      enableKenBurns(node);
+      node.src = src;
+      entry.promise = node.decode();
+    }
+    node.setAttribute("aria-hidden", "true");
+    entry.node = node;
+    innerEl.insertBefore(node, labelEl);
+    pool.set(el, entry);
+    entry.promise = entry.promise.then(
+      () => { entry.ready = true; },
+      () => { // Échec réseau : on retentera au prochain survol.
+        pool.delete(el);
+        node.remove();
+        if (active === el) preview.classList.add("is-fallback");
+      }
+    );
+    return entry;
   };
+
+  let shown = null;
+  const hideShown = () => {
+    if (!shown) return;
+    shown.node.classList.remove("active");
+    shown.stop();
+    shown = null;
+  };
+  const show = (el) => {
+    const entry = makeEntry(el);
+    if (entry && entry === shown) { entry.play(); return; }
+    hideShown();
+    if (!entry) return;
+    const reveal = () => {
+      if (active !== el || !entry.ready || shown === entry) return;
+      shown = entry;
+      entry.play();
+      entry.node.classList.add("active");
+    };
+    if (entry.ready) reveal();
+    else entry.promise.then(reveal);
+  };
+
+  // Préchargement un par un, une fois la page chargée. Respecte le mode
+  // « économie de données » : le visuel attend alors le survol.
+  const warmAll = async () => {
+    const c = navigator.connection;
+    if (c && (c.saveData || /2g/.test(c.effectiveType || ""))) return;
+    for (const el of document.querySelectorAll("[data-preview]")) {
+      if (el.closest(".list.craft")) continue;
+      const entry = makeEntry(el);
+      if (entry) await entry.promise;
+    }
+  };
+  if (document.readyState === "complete") warmAll();
+  else window.addEventListener("load", warmAll, { once: true });
 
   document.querySelectorAll("[data-preview]").forEach((el) => {
     if (el.closest(".list.craft")) return;
@@ -979,46 +1050,7 @@ const _buildPreview = () => {
       }
       wake();
 
-      clearMedia();
-      const src = el.dataset.previewSrc;
-      if (!src) return;
-
-      if (VIDEO_RE.test(src)) {
-        videoEl.addEventListener("loadeddata", () => {
-          if (active === el) videoEl.classList.add("active");
-        }, { once: true });
-        videoEl.src = src;
-        videoEl.play().catch(() => {});
-      } else if (LOTTIE_RE.test(src)) {
-        loadLottieLib().then(async (lottie) => {
-          if (active !== el) return;
-          let data = lottieCache.get(src);
-          if (!data) {
-            try {
-              const res = await fetch(src);
-              data = await res.json();
-              lottieCache.set(src, data);
-            } catch (_) { return; }
-          }
-          if (active !== el) return;
-          if (lottieAnim) { try { lottieAnim.destroy(); } catch (_) {} lottieAnim = null; }
-          lottieEl.innerHTML = "";
-          lottieAnim = lottie.loadAnimation({
-            container: lottieEl,
-            renderer: "svg",
-            loop: true,
-            autoplay: true,
-            animationData: data,
-            rendererSettings: { preserveAspectRatio: "xMidYMid slice" },
-          });
-          lottieEl.classList.add("active");
-        }).catch(() => {});
-      } else {
-        imgEl.addEventListener("load", () => {
-          if (active === el) imgEl.classList.add("active");
-        }, { once: true });
-        imgEl.src = src;
-      }
+      show(el);
     });
   });
 
@@ -1028,7 +1060,8 @@ const _buildPreview = () => {
     list.addEventListener("pointerleave", () => {
       active = null;
       preview.classList.remove("show");
-      clearMedia();
+      // Le visuel reste en place pendant que la carte s'efface.
+      setTimeout(() => { if (!active) hideShown(); }, 300);
       wake();
     });
   });

@@ -685,7 +685,7 @@ body.no-scroll { overflow: hidden; }
   z-index: 100;
   transform: translate3d(-9999px, -9999px, 0) scale(0.92);
   filter: blur(4px);
-  transition: opacity 0.28s var(--ease), filter 0.28s var(--ease);
+  transition: opacity 0.16s var(--ease), filter 0.16s var(--ease);
 }
 .preview.cursor.show { filter: blur(0); }
 
@@ -696,7 +696,7 @@ body.no-scroll { overflow: hidden; }
   max-width: 22rem;
   margin-inline: 2rem;
   transform: translate3d(0, 0, 0) scale(0.96);
-  transition: opacity 0.3s var(--ease);
+  transition: opacity 0.16s var(--ease);
 }
 .preview.anchored.show { /* scale handled by JS tick to match spring */ }
 .preview-inner {
@@ -715,10 +715,15 @@ body.no-scroll { overflow: hidden; }
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity 0.3s var(--ease);
-  z-index: 1;
+  /* Le visuel sortant reste dessous le temps que le suivant le recouvre. */
+  transition: opacity 0s 0.12s;
+  z-index: 0;
 }
-.preview-media.active { opacity: 1; }
+.preview-media.active {
+  opacity: 1;
+  z-index: 1;
+  transition: opacity 0.12s var(--ease);
+}
 .preview-lottie svg { width: 100% !important; height: 100% !important; display: block; }
 /* Provisional : QSRLink lockup on the Merim home-hover preview. Letterbox
    the logo inside the 4:3 card on white and mute the gradient veil so the
